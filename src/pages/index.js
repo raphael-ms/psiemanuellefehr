@@ -84,7 +84,8 @@ export default function IndexPage() {
           <span style={trustItemStyle}>Aderente ao cheque-psicólogo</span>
         </div>
 
-        <IntroVideo sectionId="apresentacao" heading="Conheça a Emanuelle" />
+        {/* Disabling the intro video for now */}
+        {/* <IntroVideo sectionId="apresentacao" heading="Conheça a Emanuelle" /> */}
 
         <AboutSection sectionId="sobre" heading="Formação Profissional" />
 

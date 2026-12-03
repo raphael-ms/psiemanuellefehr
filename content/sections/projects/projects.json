@@ -1,40 +1,32 @@
 {
-  "projects": [
-    {
-      "visible": true,
-      "title": "Terapia Online",
-      "description": "A terapia online oferece um espaço seguro e acolhedor para explorar pensamentos e emoções, em qualquer lugar onde se sinta confortável. As sessões acontecem por videochamada, sendo importante estar em um local tranquilo e seguro e contar com uma conexão de internet estável. ",
-      "image": {
-        "src": "../../images/clement-h-95YRwf6CNw8-unsplash.jpg",
-        "alt": "Terapia Online"
-      }
-    },
-    {
-      "visible": true,
-      "title": "Flexibilidade",
-      "description": "Este formato proporciona flexibilidade de horários, permitindo integrar o acompanhamento psicológico à rotina, com confidencialidade, cuidado e qualidade profissional.",
-      "tags": [],
-      "image": {
-        "src": "../../images/kelly-sikkema-Hl3LUdyKRic-unsplash.jpg",
-        "alt": "Flexibilidade"
-      }
-    },
-    {
-      "visible": true,
-      "title": "Comunicação Eficaz",
-      "description": "A comunicação é facilitada por meio de videochamadas, chats e e-mails, garantindo que você se sinta ouvido e compreendido durante todo o processo terapêutico.",
-      "tags": [],
-      "image": {
-        "src": "../../images/charles-deluvio-DgoyKNgPiFQ-unsplash.jpg",
-        "alt": "Comunicacao Eficaz"
-      }
+    "projects": [
+        {
+            "visible": false,
+            "category": "",
+            "title": "",
+            "description": "",
+            "tags": [""],
+            "image": {
+                "src": "",
+                "alt": "",
+                "linkTo": "",
+                "objectFit": ""
+            },
+            "links": [
+                {
+                    "type": "github",
+                    "url": ""
+                },
+                {
+                    "type": "external",
+                    "url": ""
+                }
+            ]
+        }
+    ],
+    "button": {
+        "visible": false,
+        "label": "",
+        "url": ""
     }
-  ],
-  "button": {
-    "visible": false,
-    "label": "Visit on Github",
-    "url": "https://github.com/konstantinmuenster/gatsby-theme-portfolio-minimal",
-    "openNewTab": true,
-    "icon": "github"
-  }
 }

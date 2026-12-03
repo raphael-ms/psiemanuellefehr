@@ -10,10 +10,10 @@ banner:
   alt: "Humano refletindo"
 categories:
   - "Cuidado"
-  - "Deficit de Atencao"
+  - "Défice de Atenção"
 keywords:
   - "Cuidado"
-  - "Deficit de Atencao"
+  - "Défice de Atenção"
   - "Reaprimorar"
   - "Psicologia Online"
   - "Ansiedade"

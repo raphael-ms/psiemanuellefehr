@@ -1,3 +1,9 @@
+// Self-hosted variable fonts (no runtime request to Google Fonts)
+require("@fontsource-variable/fraunces/opsz.css");
+require("@fontsource-variable/fraunces/opsz-italic.css");
+require("@fontsource-variable/dm-sans/opsz.css");
+require("@fontsource-variable/dm-sans/opsz-italic.css");
+
 const GA_MEASUREMENT_ID = "G-0Z5YJD8CL6";
 
 // Defensive: the gatsby-plugin-gdpr-cookies plugin was removed in favor of

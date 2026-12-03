@@ -3,6 +3,8 @@ import { Section } from "gatsby-theme-portfolio-minimal/src/components/Section";
 import * as classes from "./style.module.css";
 import { StaticImage } from "gatsby-plugin-image";
 import { AnimatedSection, StaggerContainer, StaggerItem } from "../AnimatedComponents";
+import { Faq } from "../Faq";
+import { WHATSAPP_URL } from "../../data/contact";
 
 export function OnlineTherapy(): React.ReactElement {
   return (
@@ -35,9 +37,9 @@ export function OnlineTherapy(): React.ReactElement {
                   A <strong>psicoterapia online</strong> é um espaço de encontro
                   consigo mesmo — um lugar onde é possível expressar afetos,
                   reconhecer necessidades e desenvolver a capacidade de
-                  estabelecer limites saudáveis. Nesse processo, você é
-                  convidado a olhar para as próprias emoções com gentileza,
-                  compreendendo como elas se relacionam com seus{" "}
+                  estabelecer limites saudáveis. Neste processo, há espaço para olhar para as próprias emoções com
+                  gentileza,
+                  compreendendo como se relacionam com os seus{" "}
                   <strong>valores e escolhas de vida.</strong>
                 </p>
               </li>
@@ -49,13 +51,13 @@ export function OnlineTherapy(): React.ReactElement {
               <li>
                 <p>
                   A psicoterapia online oferece um espaço{" "}
-                  <strong>seguro, acolhedor e acessível</strong> para que você
+                  <strong>seguro, acolhedor e acessível</strong> para que
                   possa explorar{" "}
                   <strong>pensamentos, emoções e desafios pessoais</strong>, sem
-                  precisar sair do conforto do lugar onde se sente à vontade. As
-                  sessões acontecem por <strong>videochamada.</strong> Sendo
-                  importante que você esteja em um ambiente tranquilo e seguro,
-                  com uma conexão de internet estável, favorecendo uma
+                  precisar de sair do conforto do lugar onde se sente à vontade. As
+                  sessões decorrem por <strong>videochamada</strong>, sendo
+                  importante estar num ambiente tranquilo e seguro,
+                  com uma ligação à internet estável, favorecendo uma
                   experiência confortável e sem interrupções.
                 </p>
               </li>
@@ -73,10 +75,10 @@ export function OnlineTherapy(): React.ReactElement {
                     Ordem dos Psicólogos Portugueses (OPP) e a American
                     Psychological Association (APA).
                   </strong>{" "}
-                  Isso significa que os atendimentos seguem{" "}
+                  Isto significa que os atendimentos seguem{" "}
                   <strong>padrões éticos, científicos</strong> e de{" "}
                   <strong>eficácia comprovada,</strong> oferecendo{" "}
-                  <strong>segurança e confiança</strong> para quem busca apoio
+                  <strong>segurança e confiança</strong> para quem procura apoio
                   psicológico à distância.
                 </p>
               </li>
@@ -87,21 +89,21 @@ export function OnlineTherapy(): React.ReactElement {
             <ul>
               <li>
                 <p>
-                  Você pode agendar uma{" "}
+                  Pode marcar uma{" "}
                   <strong>
                     videochamada gratuita introdutória de 15 minutos
                   </strong>{" "}
                   ou iniciar diretamente com uma sessão de{" "}
                   <strong>psicoterapia</strong>. A videochamada é um breve
-                  encontro pensado para que você se familiarize com a psicóloga,
-                  conheça o formato do atendimento online e compartilhe suas
+                  encontro pensado para que se familiarize com a psicóloga,
+                  conheça o formato do atendimento online e partilhe as suas
                   principais <strong>preocupações e expectativas,</strong>{" "}
                   <strong>
                     sem se caracterizar como uma sessão de terapia.
                   </strong>{" "}
                   O processo terapêutico começa com as sessões de psicoterapia,
                   que têm duração aproximada de 50 minutos, realizadas por
-                  videochamada em um ambiente seguro, confidencial e acolhedor,
+                  videochamada num ambiente seguro, confidencial e acolhedor,
                   garantindo atenção personalizada e suporte profissional ao
                   longo de toda a trajetória.
                 </p>
@@ -109,15 +111,14 @@ export function OnlineTherapy(): React.ReactElement {
             </ul>
           </StaggerItem>
           <StaggerItem>
-            <button className={classes.ScheduleButton}>
-              <a
-                target="_blank"
-                href="https://api.whatsapp.com/message/X7NOGR2DKCOYP1?autoload=1&amp;app_absent=0"
-                rel="noopener noreferrer"
-              >
-                Agende uma sessão introdutória gratuita de 15 minutos
-              </a>
-            </button>
+            <a
+              className={classes.ScheduleButton}
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Marcar sessão gratuita de 15 min
+            </a>
           </StaggerItem>
         </StaggerContainer>
       </div>
@@ -139,7 +140,7 @@ export function OnlineTherapy(): React.ReactElement {
                 Uma <strong>abordagem terapêutica</strong> é o{" "}
                 <strong>conjunto de métodos</strong> e estratégias que o{" "}
                 <strong>profissional</strong> utiliza para orientar o processo,
-                ajudando você a entender suas{" "}
+                ajudando a compreender as próprias{" "}
                 <strong>
                   experiências, identificar padrões e desenvolver novas formas
                   de agir e se relacionar.
@@ -180,21 +181,20 @@ export function OnlineTherapy(): React.ReactElement {
                 <strong>
                   estratégias práticas para lidar com os desafios do dia a dia,
                 </strong>{" "}
-                fortalecendo seus recursos internos e apoiando a construção de
-                uma vida mais consciente, autêntica e alinhada com seus próprios
+                fortalecendo os recursos internos e apoiando a construção de
+                uma vida mais consciente, autêntica e alinhada com os próprios
                 valores e objetivos.
               </p>
             </li>
 
-            <button className={classes.ScheduleButton}>
-              <a
-                target="_blank"
-                href="https://api.whatsapp.com/message/X7NOGR2DKCOYP1?autoload=1&amp;app_absent=0"
-                rel="noopener noreferrer"
-              >
-                Marcar Sessão
-              </a>
-            </button>
+            <a
+              className={classes.ScheduleButton}
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Marcar sessão
+            </a>
           </ul>
         </div>
         </AnimatedSection>
@@ -216,11 +216,11 @@ export function OnlineTherapy(): React.ReactElement {
 
             <p className={classes.Caption}>
               (Desenvolvida por Steven C. Hayes, Kelly G. Wilson e Kirk D.
-              Strosah na década de 1980).
+              Strosahl na década de 1980).
             </p>
 
             <p>
-              Indicada para quem deseja parar de lutar contra pensamentos e
+              Indicada para quem quer deixar de lutar contra pensamentos e
               emoções negativas, aprendendo a desenvolver aceitação e a
               concentrar-se no que realmente tem valor na vida.
             </p>
@@ -236,7 +236,7 @@ export function OnlineTherapy(): React.ReactElement {
             </p>
 
             <p>
-              Indicada para pessoas que desejam quebrar padrões emocionais e
+              Indicada para pessoas que querem quebrar padrões emocionais e
               relacionais repetitivos, ou “esquemas” formados ainda na infância,
               que continuam a influenciar a forma de sentir, pensar e se
               relacionar.
@@ -263,15 +263,14 @@ export function OnlineTherapy(): React.ReactElement {
               especialmente importante no acompanhamento de pessoas imigrantes,
               neurodiversas ou que transitam entre diferentes culturas.
             </p>
-            <button className={classes.ScheduleButton}>
-              <a
-                target="_blank"
-                href="https://api.whatsapp.com/message/X7NOGR2DKCOYP1?autoload=1&amp;app_absent=0"
-                rel="noopener noreferrer"
-              >
-                Fale Comigo
-              </a>
-            </button>
+            <a
+              className={classes.ScheduleButton}
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Fale comigo
+            </a>
           </ul>
         </div>
         </AnimatedSection>
@@ -285,8 +284,7 @@ export function OnlineTherapy(): React.ReactElement {
               <p>
                 A <strong>Terapia Cognitivo-Comportamental (TCC)</strong>{" "}
                 (Criada por Aaron T. Beck na década de 1960) é uma abordagem
-                psicológica reconhecida cientificamente por sua eficácia. Ela
-                parte da ideia de que nossos{" "}
+                psicológica reconhecida cientificamente pela sua eficácia. Parte da ideia de que os nossos{" "}
                 <strong>
                   pensamentos, emoções e comportamentos estão interligados
                 </strong>{" "}
@@ -310,7 +308,7 @@ export function OnlineTherapy(): React.ReactElement {
               <p>
                 A TCC costuma ser muito eficaz no tratamento de{" "}
                 <strong>
-                  ansiedade, depressão, fobias, estresse, dificuldades de
+                  ansiedade, depressão, fobias, stress, dificuldades de
                   autoestima e questões relacionais
                 </strong>
                 , entre outros desafios emocionais e comportamentais. Por ser
@@ -365,45 +363,7 @@ export function OnlineTherapy(): React.ReactElement {
         </AnimatedSection>
       </Section>
 
-      {/* FAQ — visible content for AI citability and user trust */}
-      <Section anchor="faq" heading="Perguntas Frequentes">
-        <AnimatedSection direction="up" delay={0.1}>
-          <div className={classes.FaqList}>
-            {[
-              {
-                q: "A psicoterapia online é tão eficaz quanto a presencial?",
-                a: "Sim. Diversos estudos científicos, incluindo meta-análises publicadas em revistas internacionais, demonstram que a psicoterapia online apresenta eficácia equivalente à presencial para ansiedade, depressão e perturbações de humor. A modalidade é reconhecida pela Ordem dos Psicólogos Portugueses (OPP) e pela American Psychological Association (APA) como uma forma válida e segura de acompanhamento psicológico.",
-              },
-              {
-                q: "O que é a Terapia Cognitivo-Comportamental (TCC)?",
-                a: "A TCC é uma abordagem psicológica baseada em evidências científicas, desenvolvida por Aaron T. Beck nos anos 1960. Trabalha a relação entre pensamentos, emoções e comportamentos — ajudando a identificar padrões disfuncionais e a desenvolver estratégias mais adaptativas. É reconhecida como tratamento de primeira linha para ansiedade, depressão, PHDA e fobias.",
-              },
-              {
-                q: "Quanto tempo dura uma sessão de psicoterapia online?",
-                a: "As sessões têm duração padrão de 50 minutos, realizadas por videochamada. Existe também uma sessão introdutória gratuita de 15 minutos — sem compromisso — para conhecer a abordagem terapêutica e esclarecer dúvidas antes de iniciar o processo.",
-              },
-              {
-                q: "As sessões são confidenciais?",
-                a: "Sim. Toda a informação partilhada em contexto terapêutico é protegida pelo sigilo profissional, nos termos do Código Deontológico da Ordem dos Psicólogos Portugueses. O sigilo só pode ser quebrado nos casos expressamente previstos na lei.",
-              },
-              {
-                q: "Como funciona a primeira consulta?",
-                a: "O processo começa com uma videochamada introdutória gratuita de 15 minutos para se familiarizar com a psicóloga e o formato do atendimento. As sessões de psicoterapia têm 50 minutos e são construídas de forma colaborativa, com avaliação inicial das necessidades e objetivos de cada pessoa, respeitando sempre o ritmo individual.",
-              },
-            ].map(({ q, a }, i) => (
-              <AnimatedSection key={i} direction="up" delay={0.1 + i * 0.08}>
-                <details className={classes.FaqItem}>
-                  <summary className={classes.FaqSummary}>
-                    {q}
-                    <span className={classes.FaqIcon}>+</span>
-                  </summary>
-                  <p className={classes.FaqAnswer}>{a}</p>
-                </details>
-              </AnimatedSection>
-            ))}
-          </div>
-        </AnimatedSection>
-      </Section>
+      <Faq />
     </>
   );
 }

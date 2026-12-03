@@ -1,36 +1,22 @@
 import React from "react";
-import { Animation } from "gatsby-theme-portfolio-minimal/src/components/Animation";
+// @ts-ignore
 import * as classes from "./style.module.css";
 
+// Full-width quote band. Previously an autoplaying background video hot-linked
+// from an old Wix site; replaced by a static band (no third-party request).
 export function VideoQuoteSection(): React.ReactElement {
   return (
-    <Animation type="fadeIn">
-      <section className={classes.VideoSection}>
-        <video
-          className={classes.Video}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-        >
-          <source
-            src="https://video.wixstatic.com/video/11062b_2f8250f9cff2422b95b3a2d846556146/720p/mp4/file.mp4"
-            type="video/mp4"
-          />
-          Seu navegador não suporta vídeos.
-        </video>
-
-        <div className={classes.VideoOverlay} />
-
-        <blockquote className={classes.VideoQuote}>
+    <section className={`${classes.QuoteSection} reveal`} aria-label="Citação">
+      <figure className={classes.Quote}>
+        <blockquote>
           <p>
-            “Cicatrizes nos lembram de onde estivemos.<br />
-            Mas elas não precisam ditar para onde vamos.”
+            “As cicatrizes lembram-nos de onde estivemos.
+            <br />
+            Mas não têm de ditar para onde vamos.”
           </p>
-          <footer>— David Rossi</footer>
         </blockquote>
-      </section>
-    </Animation>
+        <figcaption>— David Rossi</figcaption>
+      </figure>
+    </section>
   );
 }

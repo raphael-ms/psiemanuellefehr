@@ -4,12 +4,9 @@ import { Section } from "gatsby-theme-portfolio-minimal/src/components/Section";
 import { PageSection } from "gatsby-theme-portfolio-minimal/src/types";
 import { useLocalDataSource } from "gatsby-theme-portfolio-minimal/src/sections/Contact/data";
 import { AnimatedSection } from "../../components/AnimatedComponents";
-import { motion } from "framer-motion";
+import { PHONE_DISPLAY, WHATSAPP_URL } from "../../data/contact";
 // @ts-ignore
 import * as classes from "./style.module.css";
-
-const WHATSAPP_URL =
-  "https://api.whatsapp.com/message/X7NOGR2DKCOYP1?autoload=1&app_absent=0";
 
 export function ContactSection(props: Readonly<PageSection>): React.ReactElement {
   const response = useLocalDataSource();
@@ -42,21 +39,19 @@ export function ContactSection(props: Readonly<PageSection>): React.ReactElement
               <div className={classes.Methods}>
                 <a href={`mailto:${data.email}`}>{data.email}</a>
                 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-                  +351 910 809 408
+                  {PHONE_DISPLAY}
                 </a>
               </div>
             </div>
 
-            <motion.a
+            <a
               className={classes.Cta}
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.98 }}
             >
-              Agende pelo WhatsApp
-            </motion.a>
+              Marcar pelo WhatsApp
+            </a>
           </div>
         </div>
       </AnimatedSection>

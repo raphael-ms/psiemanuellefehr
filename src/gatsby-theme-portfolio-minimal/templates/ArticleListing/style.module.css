@@ -1,0 +1,56 @@
+.Intro {
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+  color: var(--subtext-color);
+}
+
+.Filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
+}
+
+.Option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0 1.1rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--subtext-color);
+  background: transparent;
+  border: 1px solid var(--secondary-color);
+  border-color: rgba(35, 70, 52, 0.25);
+  border-radius: 999px;
+}
+
+.Option:hover {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.Option[aria-pressed="true"] {
+  color: var(--background-color);
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.Count {
+  font-size: 0.78rem;
+  opacity: 0.7;
+}
+
+.Listing {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1.5rem;
+}
+
+.LoadMore {
+  margin-top: 3rem;
+  text-align: center;
+}

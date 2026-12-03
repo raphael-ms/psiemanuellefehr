@@ -1,23 +1,26 @@
-import React from 'react';
-import { useSiteConfiguration } from 'gatsby-theme-portfolio-minimal/src/hooks/useSiteConfiguration';
-import { Logo } from 'gatsby-theme-portfolio-minimal/src/components/Logo';
-import { Link } from 'gatsby-theme-portfolio-minimal/src/components/Link';
-import { motion } from 'framer-motion';
+import React from "react";
+import { useSiteConfiguration } from "gatsby-theme-portfolio-minimal/src/hooks/useSiteConfiguration";
+import { Logo } from "gatsby-theme-portfolio-minimal/src/components/Logo";
+import { Link } from "gatsby-theme-portfolio-minimal/src/components/Link";
 // @ts-ignore
-import * as classes from './style.module.css';
+import * as classes from "./style.module.css";
 
-interface SiteConfigWithSocial {
-  navigation: any;
-  siteMetadata?: { social?: { mail?: string; instagram?: string } };
+interface NavItem {
+  label: string;
+  url: string;
 }
 
-export function Header(): React.ReactElement {
-  const siteConfiguration = useSiteConfiguration() as SiteConfigWithSocial & any;
-  const socialLinks = siteConfiguration.siteMetadata?.social || {};
-  const [open, setOpen] = React.useState<boolean>(false);
-  const [scrolled, setScrolled] = React.useState<boolean>(false);
-  const closeMenu = () => setOpen(false);
+const MENU_ID = "mobile-menu";
 
+export function Header(): React.ReactElement {
+  const siteConfiguration = useSiteConfiguration() as any;
+  const [open, setOpen] = React.useState(false);
+  const [scrolled, setScrolled] = React.useState(false);
+  const burgerRef = React.useRef<HTMLButtonElement>(null);
+  const menuRef = React.useRef<HTMLDivElement>(null);
+  const closeMenu = React.useCallback(() => setOpen(false), []);
+
+  // Compact header once the page scrolls
   React.useEffect(() => {
     let ticking = false;
     const onScroll = () => {
@@ -33,102 +36,84 @@ export function Header(): React.ReactElement {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const cta = siteConfiguration.navigation.ctaButton;
+  // Mobile menu: lock page scroll, close on Escape, move focus in and back out
+  React.useEffect(() => {
+    if (!open) return;
+    const burger = burgerRef.current;
+    document.body.style.overflow = "hidden";
+    menuRef.current?.querySelector<HTMLElement>("a")?.focus();
 
-  const navLinks = siteConfiguration.navigation.header.map((item: any) => (
-    <Link key={item.label} to={item.url} className={classes.NavLink} onClick={closeMenu}>
-      {item.label}
-    </Link>
-  ));
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKeyDown);
+      burger?.focus();
+    };
+  }, [open]);
+
+  const cta: NavItem & { openNewTab?: boolean } = siteConfiguration.navigation.ctaButton;
+  const items: NavItem[] = siteConfiguration.navigation.header;
+  const ctaProps = cta.openNewTab ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
   return (
     <header className={`${classes.Header} ${scrolled ? classes.Scrolled : ""}`}>
       <div className={classes.ContentWrapper}>
-        <div style={{ flex: 1 }}>
-          <Link to="/" aria-label="home" onClick={closeMenu}>
-            <Logo fontSize={scrolled ? "1.45rem" : "2rem"} />
+        <div className={classes.Brand}>
+          <Link to="/" aria-label="Página inicial" onClick={closeMenu}>
+            <Logo fontSize={scrolled ? "1.45rem" : "1.75rem"} />
           </Link>
         </div>
 
-        <nav className={classes.TopNavigationBar}>{navLinks}</nav>
+        <nav className={classes.TopNavigationBar} aria-label="Principal">
+          {items.map((item) => (
+            <Link key={item.label} to={item.url} className={classes.NavLink}>
+              {item.label}
+            </Link>
+          ))}
+        </nav>
 
-        {/* Social Links */}
-        <div className={classes.SocialLinks}>
-          {socialLinks.mail && (
-            <a
-              href={socialLinks.mail}
-              aria-label="Email"
-              title="Email"
-              className={classes.SocialLink}
-            >
-              ✉
-            </a>
-          )}
-          {socialLinks.instagram && (
-            <a
-              href={socialLinks.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              title="Instagram"
-              className={classes.SocialLink}
-            >
-              📷
-            </a>
-          )}
-        </div>
-
-        {/* CTA Button (desktop) */}
-        <motion.a
-          href={cta.url}
-          target={cta.openNewTab ? '_blank' : undefined}
-          rel={cta.openNewTab ? 'noopener noreferrer' : undefined}
-          className={classes.CtaButton}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
+        <a href={cta.url} className={classes.CtaButton} {...ctaProps}>
           {cta.label}
-        </motion.a>
+        </a>
 
-        {/* Hamburger (mobile) */}
         <button
+          ref={burgerRef}
           type="button"
           className={classes.Burger}
-          aria-label="Menu"
+          aria-label={open ? "Fechar menu" : "Abrir menu"}
           aria-expanded={open}
+          aria-controls={MENU_ID}
           onClick={() => setOpen(!open)}
         >
-          <div style={open ? { transform: 'rotate(45deg)' } : undefined} />
-          <div style={open ? { transform: 'translateX(20px)', opacity: 0 } : undefined} />
-          <div style={open ? { transform: 'rotate(-45deg)', width: '2rem' } : undefined} />
+          <div style={open ? { transform: "rotate(45deg)" } : undefined} />
+          <div style={open ? { transform: "translateX(20px)", opacity: 0 } : undefined} />
+          <div style={open ? { transform: "rotate(-45deg)", width: "2rem" } : undefined} />
         </button>
       </div>
 
       {/* Slide-in navigation (mobile) */}
       <div
-        className={classes.SideBarWrapper}
-        style={open ? { transform: 'translateX(0)', visibility: 'visible' } : undefined}
-        aria-hidden={!open}
+        id={MENU_ID}
+        ref={menuRef}
+        className={`${classes.SideBarWrapper} ${open ? classes.Open : ""}`}
+        // `inert` keeps the hidden menu out of the tab order and accessibility tree
+        {...(!open ? { inert: "" } : {})}
       >
-        <nav className={classes.SideNavigationBar}>
-          {navLinks}
-          {cta?.url ? (
-            <Link
-              to={cta.url}
-              target={cta.openNewTab ? '_blank' : undefined}
-              className={classes.CtaButton}
-              onClick={closeMenu}
-            >
-              {cta.label}
+        <nav className={classes.SideNavigationBar} aria-label="Menu">
+          {items.map((item) => (
+            <Link key={item.label} to={item.url} className={classes.NavLink} onClick={closeMenu}>
+              {item.label}
             </Link>
-          ) : null}
+          ))}
+          <a href={cta.url} className={classes.CtaButton} onClick={closeMenu} {...ctaProps}>
+            {cta.label}
+          </a>
         </nav>
       </div>
-      <div
-        className={classes.SideBarBackdrop}
-        style={open ? { display: 'block' } : undefined}
-        onClick={closeMenu}
-      />
+      {open && <div className={classes.SideBarBackdrop} onClick={closeMenu} aria-hidden="true" />}
     </header>
   );
 }

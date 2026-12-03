@@ -3,6 +3,9 @@ import { Helmet } from "react-helmet";
 import { useLocation } from "@reach/router";
 import { useSiteMetadata } from "gatsby-theme-portfolio-minimal/src/hooks/useSiteMetadata";
 
+const DEFAULT_OG_IMAGE = "/og-image.jpg";
+const SITE_NAME = "Emanuelle Fehr · Psicóloga";
+
 interface SeoProps {
   title: string;
   useTitleTemplate?: boolean;
@@ -18,12 +21,11 @@ export function Seo(props: Readonly<SeoProps>): React.ReactElement {
     "$1"
   );
 
-  const thumbnailUrl = siteMetadata.thumbnail
-    ? (
-        siteMetadata.siteUrl +
-        siteMetadata.thumbnail.childImageSharp.original.src
-      ).replaceAll(/([^:]\/)\/+/g, "$1")
-    : undefined;
+  // Social preview image: theme thumbnail if configured, otherwise /og-image.jpg
+  const thumbnailUrl = (
+    siteMetadata.siteUrl +
+    (siteMetadata.thumbnail?.childImageSharp?.original?.src ?? DEFAULT_OG_IMAGE)
+  ).replaceAll(/([^:]\/)\/+/g, "$1");
 
   return (
     <Helmet
@@ -33,30 +35,25 @@ export function Seo(props: Readonly<SeoProps>): React.ReactElement {
       }
       htmlAttributes={{ lang: siteMetadata.language }}
     >
-      {/* Google Fonts — non-blocking via <link> instead of CSS @import */}
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
-      />
-      {/* hreflang — signals pt-PT market to Google */}
-      <link rel="alternate" hrefLang="pt-PT" href="https://www.psimanufehr.com/" />
-      <link rel="alternate" hrefLang="x-default" href="https://www.psimanufehr.com/" />
       {props.noIndex && <meta name="robots" content="noindex" />}
       <meta name="description" content={siteMetadata.description} />
       <meta property="og:title" content={siteMetadata.title} />
-      <meta property="og:site_name" content={siteMetadata.title} />
+      <meta property="og:site_name" content={SITE_NAME} />
+      <meta property="og:locale" content="pt_PT" />
       <meta property="og:url" content={canonicalUrl} />
-      {thumbnailUrl && <meta property="og:image" content={thumbnailUrl} />}
+      <meta property="og:image" content={thumbnailUrl} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content="Emanuelle Fehr, psicóloga clínica" />
       <link rel="canonical" href={canonicalUrl} />
       <meta name="google-site-verification" content="l6cC7Q-QvO0ehFInMUDsweWJxlJOabT7DNdsZsnhaBM" />
       <meta property="og:description" content={siteMetadata.description} />
       <meta property="og:type" content="website" />
-      <meta property="twitter:card" content="summary_large_image" />
-      <meta property="twitter:creator" content={siteMetadata.author} />
-      <meta property="twitter:title" content={siteMetadata.title} />
-      <meta property="twitter:description" content={siteMetadata.description} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={siteMetadata.title} />
+      <meta name="twitter:description" content={siteMetadata.description} />
+      <meta name="twitter:image" content={thumbnailUrl} />
+      <meta name="theme-color" content="#234634" />
     </Helmet>
   );
 }

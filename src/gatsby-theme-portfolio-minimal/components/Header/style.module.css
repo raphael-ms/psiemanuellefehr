@@ -41,6 +41,14 @@ body[data-theme='darkTheme'] .Header.Scrolled {
     box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
 }
 
+.Brand {
+    flex: 1;
+}
+
+.ContentWrapper > .CtaButton {
+    margin-left: 2.5rem;
+}
+
 .ContentWrapper  {
     width: 100%;
     height: 100%;
@@ -64,10 +72,6 @@ body[data-theme='darkTheme'] .Header.Scrolled {
     border: none;
     padding: 0;
     cursor: pointer;
-}
-
-.Burger:focus {
-    outline: none;
 }
 
 .Burger div {
@@ -141,53 +145,6 @@ body[data-theme='darkTheme'] .Header.Scrolled {
     width: 100%;
 }
 
-.TopNavigationBar a.CtaButton {
-    font-size: 0.95rem;
-    font-weight: 600;
-    letter-spacing: 0;
-    opacity: 1;
-    background: var(--primary-color);
-    color: var(--background-color) !important;
-    padding: 0.65rem 1.4rem;
-    border-radius: var(--border-radius);
-    border: none;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-}
-
-.TopNavigationBar a.CtaButton:hover {
-    transform: translateY(-2px);
-    background: var(--text-color);
-    box-shadow: 0 6px 18px var(--box-shadow-hover-color);
-    opacity: 1;
-}
-
-.SocialLinks {
-    display: flex;
-    gap: 1.2rem;
-    align-items: center;
-    margin: 0 1.5rem;
-}
-
-.SocialLink {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2rem;
-    height: 2rem;
-    font-size: 1.2rem;
-    color: var(--text-color);
-    text-decoration: none;
-    opacity: 0.65;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-    border-radius: 50%;
-    background: transparent;
-}
-
-.SocialLink:hover {
-    opacity: 1;
-    transform: scale(1.1);
-}
-
 .CtaButton {
     font-size: 0.95rem;
     font-weight: 600;
@@ -226,6 +183,11 @@ body[data-theme='darkTheme'] .Header.Scrolled {
     visibility: hidden;
 }
 
+.SideBarWrapper.Open {
+    transform: translateX(0);
+    visibility: visible;
+}
+
 .SideNavigationBar {
     position: relative;
     right: 0;
@@ -250,7 +212,7 @@ body[data-theme='darkTheme'] .SideNavigationBar {
 .SideNavigationBar a {
     font-family: var(--heading-font);
     font-size: 1.5rem;
-    font-weight: 500;
+    font-weight: 600;
     text-align: center;
     color: var(--primary-color);
     padding: 1.2rem 0;
@@ -284,18 +246,7 @@ body[data-theme='darkTheme'] .SideNavigationBar {
     height: 100%;
     top: 0;
     left: 0;
-    background: transparent;
-    transition: all 0.3s ease-in-out;
-    display: none;
-}
-
-.Blurred main,
-.Blurred footer {
-    overflow: hidden;
-    filter: blur(5px);
-    transition: all 0.3s ease-out;
-    pointer-events: none;
-    user-select: none;
+    background: rgba(10, 28, 12, 0.25);
 }
 
 /* Desktop: inline nav, no hamburger */
@@ -310,7 +261,6 @@ body[data-theme='darkTheme'] .SideNavigationBar {
 /* Mobile: hamburger + slide-in sidebar */
 @media (max-width: 991px) {
     .TopNavigationBar,
-    .SocialLinks,
     .ContentWrapper > .CtaButton {
         display: none;
     }

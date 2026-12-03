@@ -1,52 +1,36 @@
-/* — Video + quote section — */
+/* — Full-bleed quote band — */
 
-.VideoSection {
-  position: relative;
-  width: 100vw;
-  height: 20vh;
-  margin-bottom: 5rem;
-  min-height: 360px;
-  margin-left: calc(-50vw + 50%);
-  overflow: hidden;
+.QuoteSection {
+  /* Full-bleed; any scrollbar-width overshoot is clipped by html { overflow-x: clip } */
+  margin: 2rem calc(50% - 50vw) 5rem;
+  padding: clamp(3.5rem, 8vw, 6rem) 1.5rem;
+  background:
+    radial-gradient(120% 140% at 85% 0%, rgba(143, 183, 155, 0.22), transparent 60%),
+    var(--primary-color);
   display: flex;
-  align-items: center;
   justify-content: center;
 }
 
-.Video {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  min-width: 100%;
-  transform: translate(-50%, -50%);
-  object-fit: cover;
-}
-
-.VideoOverlay {
-  position: absolute;
-  inset: 0;
-}
-
-.VideoQuote {
-  position: relative;
-  z-index: 2;
-  max-width: 780px;
-  padding: 1.5rem 2rem;
+.Quote {
+  max-width: 46rem;
   text-align: center;
-  color: #ffffff;
-  font-weight: 500;
+  color: #f5f3f0;
 }
 
-.VideoQuote p {
-  font-size: clamp(1.4rem, 3vw, 2rem);
-  line-height: 1.5;
+.Quote p {
+  max-width: none;
+  font-family: var(--heading-font);
+  font-size: clamp(1.35rem, 1rem + 1.5vw, 1.9rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.45;
+  color: inherit;
 }
 
-.VideoQuote footer {
-  margin-top: 0.75rem;
-  font-size: 1rem;
-  opacity: 0.9;
+.Quote figcaption {
+  margin-top: 1.25rem;
+  font-family: var(--base-font);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
 }

@@ -1,14 +1,12 @@
 import React from "react";
 import { Section } from "gatsby-theme-portfolio-minimal/src/components/Section";
 import { AnimatedSection } from "../AnimatedComponents";
+import { SITE_URL, WHATSAPP_URL } from "../../data/contact";
 // @ts-ignore
 import * as classes from "./style.module.css";
 
-const SITE_URL = "https://www.psimanufehr.com";
 const VIDEO_PATH = "/emanuelle-fehr-presentation.mp4";
 const POSTER_PATH = "/emanuelle-fehr-poster.jpg";
-const WHATSAPP_URL =
-  "https://api.whatsapp.com/message/X7NOGR2DKCOYP1?autoload=1&app_absent=0";
 
 const videoSchema = {
   "@context": "https://schema.org",
@@ -58,7 +56,7 @@ export function IntroVideo(props: Readonly<{ sectionId: string; heading?: string
               target="_blank"
               rel="noopener noreferrer"
             >
-              Agende uma sessão introdutória gratuita
+              Marcar sessão gratuita de 15 min
             </a>
           </div>
         </div>

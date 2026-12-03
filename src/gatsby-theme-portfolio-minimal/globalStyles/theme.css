@@ -1,6 +1,14 @@
 @import './animations.css';
 
+/* Global reset (previously hidden inside the Testimonials stylesheet). */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 body[data-theme='lightTheme'] {
+  --page-width: 72rem;
   --primary-color: #234634;
   --secondary-color: rgba(35, 70, 52, 0.09);
   --tertiary-color: #e7ece7;
@@ -15,8 +23,8 @@ body[data-theme='lightTheme'] {
   --box-shadow-color: rgba(31, 45, 34, 0.07);
   --box-shadow-hover-color: rgba(31, 45, 34, 0.14);
   --border-radius: 10px;
-  --base-font: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --heading-font: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --base-font: 'DM Sans Variable', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --heading-font: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
   --code-block-bg: #151f28;
   --code-block-var: #ff7bbd;
   --code-block-num: #ffd166;
@@ -27,6 +35,7 @@ body[data-theme='lightTheme'] {
 }
 
 body[data-theme='darkTheme'] {
+  --page-width: 72rem;
   --primary-color: #a8d5b5;
   --secondary-color: rgba(168, 213, 181, 0.12);
   --tertiary-color: #1a2a1e;
@@ -41,8 +50,8 @@ body[data-theme='darkTheme'] {
   --box-shadow-color: rgba(0, 0, 0, 0.4);
   --box-shadow-hover-color: rgba(0, 0, 0, 0.65);
   --border-radius: 10px;
-  --base-font: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --heading-font: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --base-font: 'DM Sans Variable', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --heading-font: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
   --code-block-bg: #151f28;
   --code-block-var: #ff7bbd;
   --code-block-num: #ffd166;

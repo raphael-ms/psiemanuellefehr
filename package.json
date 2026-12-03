@@ -1,7 +1,8 @@
 {
-  "name": "gatsby-starter-portfolio-minimal-theme",
-  "version": "1.0.0",
-  "description": "A Gatsby Starter Project to easily get started with the Portfolio Minimal Theme.",
+  "name": "psimanufehr-website",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Website of Emanuelle Fehr, clinical psychologist (online psychotherapy in Portuguese).",
   "scripts": {
     "clean": "gatsby clean",
     "develop": "gatsby develop",
@@ -12,38 +13,16 @@
     "node": ">=18.0.0"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.0",
+    "@fontsource-variable/fraunces": "^5.3.0",
     "@splidejs/react-splide": "^0.7.12",
-    "framer-motion": "^12.38.0",
     "gatsby": "^5.0.1",
     "gatsby-plugin-canonical-urls": "^5.15.0",
     "gatsby-plugin-gdpr-cookies": "^2.0.9",
     "gatsby-plugin-robots-txt": "^1.8.0",
     "gatsby-plugin-sitemap": "^6.15.0",
-    "gatsby-theme-portfolio-minimal": "latest",
+    "gatsby-theme-portfolio-minimal": "4.6.5",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
-  },
-  "author": "Konstantin Münster <mail@konstantin.digital>",
-  "license": "0BSD",
-  "starter-name": "gatsby-starter-portfolio-minimal-theme",
-  "homepage": "https://github.com/konstantinmuenster/gatsby-starter-portfolio-minimal-theme#readme",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/konstantinmuenster/gatsby-starter-portfolio-minimal-theme.git"
-  },
-  "bugs": {
-    "url": "https://github.com/konstantinmuenster/gatsby-starter-portfolio-minimal-theme/issues"
-  },
-  "keywords": [
-    "react",
-    "gatsby",
-    "gatsby-theme",
-    "PWA",
-    "portfolio",
-    "showcase",
-    "minimal",
-    "animations",
-    "dark-mode",
-    "gdpr-compliant"
-  ]
+  }
 }

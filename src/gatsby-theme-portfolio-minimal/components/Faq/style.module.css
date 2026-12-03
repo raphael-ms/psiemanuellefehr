@@ -1,0 +1,71 @@
+.FaqList {
+  max-width: 48rem;
+}
+
+.FaqItem {
+  border-bottom: 1px solid var(--tertiary-color);
+}
+
+.FaqItem:first-child {
+  border-top: 1px solid var(--tertiary-color);
+}
+
+.FaqSummary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--heading-font);
+  font-weight: 500;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  color: var(--text-color);
+  padding: 1.2rem 0;
+  cursor: pointer;
+}
+
+.FaqSummary:hover {
+  color: var(--primary-color);
+}
+
+.FaqSummary::-webkit-details-marker {
+  display: none;
+}
+
+.FaqIcon {
+  font-size: 1.2rem;
+  color: var(--primary-color);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.FaqItem[open] .FaqIcon {
+  transform: rotate(45deg);
+}
+
+.FaqAnswer {
+  padding-bottom: 1.4rem;
+  line-height: 1.75;
+  color: var(--subtext-color);
+  font-size: 1rem;
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Smooth open/close where supported (Chrome 131+, Safari 26) */
+  .FaqItem::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+  }
+  .FaqItem[open]::details-content {
+    block-size: auto;
+  }
+}
+
+@supports (interpolate-size: allow-keywords) {
+  .FaqList {
+    interpolate-size: allow-keywords;
+  }
+}

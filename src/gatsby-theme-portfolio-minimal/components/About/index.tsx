@@ -3,7 +3,7 @@ import { Section } from "gatsby-theme-portfolio-minimal/src/components/Section";
 import * as classes from "./style.module.css";
 import { StaticImage } from "gatsby-plugin-image";
 import { VideoQuoteSection } from "../VideoQuote";
-import { AnimatedSection, StaggerContainer, StaggerItem, ScaleOnHover } from "../AnimatedComponents";
+import { AnimatedSection, StaggerContainer, StaggerItem } from "../AnimatedComponents";
 
 export function AboutSection(): React.ReactElement {
   return (
@@ -14,10 +14,9 @@ export function AboutSection(): React.ReactElement {
             <div className={classes.AboutImage}>
               <StaticImage
                 src="../../../../content/images/emanuelle-about.avif"
-                alt="Foto de perfil da psicóloga"
+                alt="Emanuelle Fehr, psicóloga clínica"
                 placeholder="blurred"
                 className={classes.AboutImageAsset}
-                style={{ transition: 'transform 0.3s ease' }}
                 imgStyle={{ borderRadius: 'var(--border-radius)' }}
               />
             </div>
@@ -29,9 +28,9 @@ export function AboutSection(): React.ReactElement {
                 Sou <b>psicóloga clínica</b>, especializada em oferecer apoio
                 emocional e em criar espaços{" "}
                 <b>seguros, acolhedores e confidenciais</b>, onde cada pessoa
-                possa se expressar com liberdade. Utilizo a{" "}
+                se possa expressar com liberdade. Utilizo a{" "}
                 <b>Terapia Cognitivo-Comportamental (TCC)</b> e a Terapia do
-                Esquema para auxiliar no manejo de ansiedade, depressão, fobia
+                Esquema para ajudar a lidar com a ansiedade, depressão, fobia
                 social e outras dificuldades emocionais, promovendo{" "}
                 <b>
                   pensamentos mais adaptativos, estratégias de resolução de
@@ -43,7 +42,7 @@ export function AboutSection(): React.ReactElement {
             <StaggerItem>
               <p>
                 A minha prática é marcada por um olhar{" "}
-                <b>culturalmente sensível,</b>
+                <b>culturalmente sensível,</b>{" "}
                 atenta a{" "}
                 <b>
                   questões de género, interculturalidade e vínculos afetivos,
@@ -69,9 +68,9 @@ export function AboutSection(): React.ReactElement {
           <StaggerItem>
             <p>
               Atuo como <b>psicóloga clínica</b>, com experiência em{" "}
-              <b>atendimentos presenciaise online</b> desde 2020, oferecendo um{" "}
+              <b>acompanhamento presencial e online</b> desde 2020, oferecendo um{" "}
               <b>espaço seguro, de escuta ativa e livre de julgamentos</b>, onde
-              cada pessoa possa explorar seus sentimentos, dificuldades e
+              cada pessoa possa explorar os seus sentimentos, dificuldades e
               potencial de crescimento.
             </p>
           </StaggerItem>
@@ -90,14 +89,14 @@ export function AboutSection(): React.ReactElement {
 
           <StaggerItem>
             <p>
-              Minha experiência inclui a atuação no{" "}
+              A minha experiência inclui a atuação no{" "}
               <b>Centro de Contacto do Serviço Nacional de Saúde (SNS)</b>, onde
               realizei acolhimento, triagem e orientação a utentes em situações de
               vulnerabilidade durante a pandemia, e no{" "}
               <b>Centro de Recursos para a Inclusão da APPDA Lisboa,</b>
               {" "}participando em projetos voltados à inclusão e ao desenvolvimento de
               pessoas com <b>neurodiversidade,</b> promovendo treino de{" "}
-              <b>habilidades sociais, autonomia e qualidade de vida.</b>
+              <b>competências sociais, autonomia e qualidade de vida.</b>
             </p>
           </StaggerItem>
 
@@ -105,7 +104,7 @@ export function AboutSection(): React.ReactElement {
             <p>
               Atuo também com atendimento online, oferecendo acompanhamento
               maioritariamente a <b>pessoas emigrantes</b> e trabalhando com
-              questões relacionadas a{" "}
+              questões relacionadas com{" "}
               <b>
                 relacionamentos amorosos, perturbação de hiperatividade e défice
                 de atenção, perturbação do comportamento alimentar
@@ -120,9 +119,9 @@ export function AboutSection(): React.ReactElement {
 
           <StaggerItem>
             <p>
-              Minha prática é guiada por um cuidado{" "}
+              A minha prática é guiada por um cuidado{" "}
               <b>ético, humano e culturalmente sensível,</b> que valoriza a{" "}
-              <b>singularidade</b> de cada pessoa e busca promover{" "}
+              <b>singularidade</b> de cada pessoa e procura promover{" "}
               <b>
                 autoconhecimento, equilíbrio emocional e o fortalecimento dos
                 recursos internos para lidar com os desafios da vida.
@@ -135,7 +134,7 @@ export function AboutSection(): React.ReactElement {
               Além disso, mantenho um compromisso constante com o estudo e a
               atualização em técnicas{" "}<b>baseadas em evidências científicas,</b>{" "}
               integrando essas abordagens ao processo terapêutico de forma
-              individualizada e eficaz. Também participo regularmente de
+              individualizada e eficaz. Também participo regularmente em
               intervisão e supervisão clínica, reconhecendo esses espaços como
               fundamentais para o aperfeiçoamento profissional e a qualidade do
               cuidado psicológico.
@@ -148,7 +147,6 @@ export function AboutSection(): React.ReactElement {
       <Section heading="Qualificações">
         <StaggerContainer className={classes.QualificationsGrid} staggerDelay={0.2}>
           <StaggerItem>
-            <ScaleOnHover scale={1.03}>
               <div className={classes.QualificationCard}>
                 <h3>Licenciatura em Psicologia</h3>
                 <span>2015 – 2018</span>
@@ -158,11 +156,9 @@ export function AboutSection(): React.ReactElement {
                   Universidade de Coimbra
                 </p>
               </div>
-            </ScaleOnHover>
           </StaggerItem>
 
           <StaggerItem>
-            <ScaleOnHover scale={1.03}>
               <div className={classes.QualificationCard}>
                 <h3>Mestrado em Psicologia da Educação</h3>
                 <span>2018 – 2020</span>
@@ -172,17 +168,14 @@ export function AboutSection(): React.ReactElement {
                   Universidade de Coimbra
                 </p>
               </div>
-            </ScaleOnHover>
           </StaggerItem>
 
           <StaggerItem>
-            <ScaleOnHover scale={1.03}>
               <div className={classes.QualificationCard}>
                 <h3>Especialização em Terapia Cognitivo-Comportamental</h3>
                 <span>2022 – 2024</span>
                 <p>CRIAP</p>
               </div>
-            </ScaleOnHover>
           </StaggerItem>
         </StaggerContainer>
       </Section>

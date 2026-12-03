@@ -12,7 +12,22 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.6);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s,
+              box-shadow 0.25s ease;
+}
+
+.FloatingButton.Visible {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+.FloatingButton.Visible:hover {
+  transform: scale(1.06);
+  box-shadow: 0 6px 24px rgba(37, 211, 102, 0.45);
 }
 
 .FloatingLink {

@@ -20,21 +20,23 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--heading-font);
   font-weight: 500;
   line-height: 1.15;
-  letter-spacing: -0.005em;
+  letter-spacing: -0.01em;
   color: var(--text-color);
   text-wrap: balance;
 }
-
-/* Fraunces reads best a touch lighter at large optical sizes */
-h1 { font-optical-sizing: auto; }
 
 /* Section headings — warm serif, no forced italic */
 [class*="Section"] h2,
 section > h2 {
   font-family: var(--heading-font);
-  font-size: clamp(1.7rem, 1.1rem + 2.4vw, 2.6rem);
+  font-size: clamp(1.9rem, 1.3rem + 2.2vw, 2.75rem);
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
+}
+
+/* Paragraph rhythm in the markdown-driven "Formação profissional" section */
+#sobre p + p {
+  margin-top: 0.9em;
 }
 
 /* Comfortable reading measure for prose */
@@ -55,40 +57,36 @@ a:focus-visible, button:focus-visible {
   border-radius: 2px;
 }
 
-img {
-  transition: opacity 0.3s ease-in-out;
-}
-
 section {
   position: relative;
   z-index: 1;
 }
 
-/* ── Keyframe animations ────────────────────────────────────────────────── */
+/* ── Motion ─────────────────────────────────────────────────────────────
+   Calm by design: content is always visible in the HTML. Where supported,
+   it fades up gently as it scrolls into view (pure CSS, no JS). */
 
-/* Fade up — used throughout */
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
+  from { opacity: 0; transform: translateY(16px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Fade in */
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: fadeUp linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
 
-/* Clip reveal from left */
-@keyframes revealRight {
-  from { clip-path: inset(0 100% 0 0); }
-  to   { clip-path: inset(0 0% 0 0); }
-}
-
-/* Count up emphasis — subtle scale */
-@keyframes popIn {
-  0%   { transform: scale(0.8); opacity: 0; }
-  70%  { transform: scale(1.04); }
-  100% { transform: scale(1); opacity: 1; }
+  /* One-time entrance for above-the-fold hero content */
+  .enter {
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .enter-2 { animation-delay: 0.08s; }
+  .enter-3 { animation-delay: 0.16s; }
+  .enter-4 { animation-delay: 0.24s; }
 }
 
 /* ── Scrollbar ──────────────────────────────────────────────────────────── */

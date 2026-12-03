@@ -4,7 +4,7 @@ import { AnimatedSection } from "../AnimatedComponents";
 // @ts-ignore
 import * as classes from "./style.module.css";
 
-const PROFILE_URL = "https://www.instagram.com/manufehr/";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL as PROFILE_URL } from "../../data/contact";
 
 // Thumbnails live in /static/reels/ (served at /reels/...). If a file is
 // missing, the tile falls back to a branded gradient with a play affordance.
@@ -26,8 +26,8 @@ export function InstagramReels(props: Readonly<{ sectionId: string; heading?: st
     <Section anchor={props.sectionId} heading={props.heading} additionalClasses={[classes.Reels]}>
       <AnimatedSection direction="up" delay={0.15}>
         <p className={classes.Intro}>
-          Partilho reflexões e recursos sobre saúde mental no Instagram. Dê uma
-          olhada para conhecer o meu trabalho antes do nosso primeiro encontro.
+          Partilho reflexões e recursos sobre saúde mental no Instagram. Espreite
+          para conhecer o meu trabalho antes do nosso primeiro encontro.
         </p>
 
         <ul className={classes.Grid}>
@@ -38,7 +38,7 @@ export function InstagramReels(props: Readonly<{ sectionId: string; heading?: st
                 href={reel.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Ver reel no Instagram (abre numa nova aba)"
+                aria-label={`Ver reel ${i + 1} no Instagram (abre num novo separador)`}
               >
                 <img
                   className={classes.Thumb}
@@ -63,7 +63,7 @@ export function InstagramReels(props: Readonly<{ sectionId: string; heading?: st
           target="_blank"
           rel="noopener noreferrer"
         >
-          Ver perfil @manufehr
+          Ver perfil {INSTAGRAM_HANDLE}
         </a>
       </AnimatedSection>
     </Section>

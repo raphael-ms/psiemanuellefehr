@@ -6,17 +6,20 @@
   },
   "image": {
     "src": "../../images/waving-hand.png",
-    "alt": "Waving Hand Emoji"
+    "alt": ""
   },
-  "title": "Psicóloga online: psicoterapia em português, onde estiver.",
+  "title": "Psicoterapia online em português, onde quer que esteja.",
   "subtitle": {
-    "prefix": "Sou a Emanuelle Fehr, psicóloga clínica especializada em TCC, ACT e Terapia de Esquemas. Se chegaste até aqui, já deste um passo significativo em direção ao cuidado.",
+    "prefix": "Sou a Emanuelle Fehr, psicóloga clínica especializada em TCC, ACT e Terapia do Esquema. Se chegou até aqui, já deu um passo importante no cuidado consigo.",
     "highlight": "cuidado",
     "suffix": "."
   },
-  "description": "A terapia é um espaço seguro e confidencial para promover autoconhecimento, acolhimento e desenvolvimento pessoal, com base em práticas fundamentadas cientificamente. Sessões online por videochamada, em português, para Portugal e para a diáspora lusófona.",
+  "description": "Um espaço seguro e confidencial para se conhecer melhor, lidar com o que pesa e crescer, com base em práticas cientificamente fundamentadas. Sessões por videochamada, para Portugal e para a diáspora lusófona.",
   "socialProfiles": {
-    "from": ["LinkedIn", "Medium", "Github", "Mail"],
+    "from": [
+      "LinkedIn",
+      "Mail"
+    ],
     "showIcons": true
   }
 }

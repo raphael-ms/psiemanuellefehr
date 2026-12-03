@@ -4,6 +4,9 @@
 
 [build.environment]
   NODE_VERSION = "24"
+  # The site no longer uses Gatsby: tell Netlify's Gatsby plugin (installed in
+  # the UI when the site was Gatsby) to do nothing. Remove the plugin in the UI too.
+  NETLIFY_SKIP_GATSBY_BUILD_PLUGIN = "true"
 
 # Hashed build assets never change: cache them for a year
 [[headers]]

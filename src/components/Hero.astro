@@ -83,7 +83,9 @@ const [titleLead, titleAccent] = splitTitle(hero.title);
       href={OPP_VERIFY_URL}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Psicóloga registada na OPP nº ${OPP_NUMBER} e na ERS ${ERS_NUMBER}. Verificar no site da Ordem dos Psicólogos (abre num novo separador)`}
+      title={`Copia o nº ${OPP_NUMBER} para colar na pesquisa da OPP`}
+      aria-label={`Psicóloga registada na OPP nº ${OPP_NUMBER} e na ERS ${ERS_NUMBER}. Copia o nº ${OPP_NUMBER} e abre o site da Ordem dos Psicólogos num novo separador, onde o pode colar para verificar`}
+      data-copy-opp={OPP_NUMBER}
     >
       <span class={classes.BadgeIcon} aria-hidden="true">
         <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
@@ -92,9 +94,27 @@ const [titleLead, titleAccent] = splitTitle(hero.title);
       </span>
       <span>
         <strong>Psicóloga registada</strong>
-        <span class={classes.BadgeSub}>OPP nº {OPP_NUMBER} · ERS {ERS_NUMBER}</span>
+        <span class={classes.BadgeSub} data-badge-sub>OPP nº {OPP_NUMBER} · ERS {ERS_NUMBER}</span>
       </span>
       <span class={classes.BadgeArrow} aria-hidden="true">↗</span>
     </a>
   </div>
 </Section>
+
+<script>
+  // Copy the OPP number on click, so the visitor can paste it in the register's search
+  const badge = document.querySelector<HTMLAnchorElement>("[data-copy-opp]");
+  if (badge) {
+    const sub = badge.querySelector<HTMLElement>("[data-badge-sub]")!;
+    const number = badge.dataset.copyOpp!;
+    const original = sub.textContent;
+    let timer: number | undefined;
+    badge.addEventListener("click", () => {
+      navigator.clipboard?.writeText(number).then(() => {
+        sub.textContent = `Nº ${number} copiado · cole no site da OPP`;
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => (sub.textContent = original), 4000);
+      });
+    });
+  }
+</script>

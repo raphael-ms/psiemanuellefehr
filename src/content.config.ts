@@ -12,6 +12,8 @@ const articles = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      /** Shorter title for search results and browser tabs (defaults to title) */
+      seoTitle: z.string().optional(),
       description: z.string(),
       date: z.coerce.date(),
       author: z.string().optional(),

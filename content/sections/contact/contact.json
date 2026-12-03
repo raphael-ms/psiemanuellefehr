@@ -2,15 +2,5 @@
   "name": "Emanuelle Fehr",
   "email": "emanuelle.fehr@gmail.com",
   "description": "Tem alguma dúvida antes de marcar? Fale comigo pelo WhatsApp ou por e-mail.",
-  "image": {
-    "src": "../../images/profile.png",
-    "alt": "Emanuelle Fehr, psicóloga"
-  },
-  "socialProfiles": {
-    "from": [
-      "LinkedIn",
-      "Mail"
-    ],
-    "showIcons": true
-  }
+  "imageAlt": "Emanuelle Fehr, psicóloga"
 }

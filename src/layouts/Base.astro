@@ -21,9 +21,11 @@ interface Props {
   /** Absolute URL of the social preview image; defaults to /og-image.jpg */
   ogImage?: string;
   showWhatsAppButton?: boolean;
+  /** For articles: og:type "article" with publication date (YYYY-MM-DD) */
+  articlePublishedTime?: string;
 }
 
-const { title, useTitleTemplate = false, noIndex = false, showWhatsAppButton = false } = Astro.props;
+const { title, useTitleTemplate = false, noIndex = false, showWhatsAppButton = false, articlePublishedTime } = Astro.props;
 const description = Astro.props.description ?? SITE.description;
 const fullTitle = useTitleTemplate ? SITE.titleTemplate.replace("%s", title) : title;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
@@ -46,11 +48,13 @@ const isProduction = import.meta.env.PROD;
     <meta property="og:locale" content="pt_PT" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Emanuelle Fehr, psicóloga clínica" />
+    {!Astro.props.ogImage && <meta property="og:image:width" content="1200" />}
+    {!Astro.props.ogImage && <meta property="og:image:height" content="630" />}
+    {!Astro.props.ogImage && <meta property="og:image:alt" content="Emanuelle Fehr, psicóloga clínica" />}
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={articlePublishedTime ? "article" : "website"} />
+    {articlePublishedTime && <meta property="article:published_time" content={articlePublishedTime} />}
+    {articlePublishedTime && <meta property="article:author" content={SITE.author} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -117,6 +121,24 @@ if (typeof window.gtag === "function") {
     send_to: GA_MEASUREMENT_ID,
   });
 }
+
+// Lead tracking for Google Ads / GA4: every click on a WhatsApp, e-mail or phone
+// link sends GA4's recommended "generate_lead" event. Mark it as a key event in
+// GA4 and import it into Google Ads as a conversion.
+document.addEventListener("click", function (event) {
+  var link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+  if (!link || typeof window.gtag !== "function") return;
+  var href = link.getAttribute("href") || "";
+  var method = /whatsapp\.com|wa\.me/.test(href) ? "whatsapp" : href.indexOf("mailto:") === 0 ? "email" : href.indexOf("tel:") === 0 ? "phone" : null;
+  if (!method) return;
+  window.gtag("event", "generate_lead", {
+    method: method,
+    link_text: (link.textContent || link.getAttribute("aria-label") || "").trim().slice(0, 100),
+    page_path: location.pathname,
+    transport_type: "beacon",
+    send_to: GA_MEASUREMENT_ID,
+  });
+});
         </script>
       )
     }

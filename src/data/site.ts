@@ -4,7 +4,7 @@ export const SITE = {
   language: "pt-PT",
   name: "Emanuelle Fehr · Psicóloga",
   title: "Psicóloga Online | Terapia Cognitivo-Comportamental | Emanuelle Fehr",
-  titleTemplate: "Emanuelle Fehr · Psicóloga Online - %s",
+  titleTemplate: "%s | Emanuelle Fehr",
   description:
     "Psicóloga clínica com atendimento online em português. Especializada em TCC, ACT e Terapia do Esquema para ansiedade, depressão, autoestima e neurodiversidade. Registada OPP Nº 27145 e ERS E173632.",
   author: "Emanuelle Fehr",

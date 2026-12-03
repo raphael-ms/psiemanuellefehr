@@ -36,7 +36,7 @@ const [titleLead, titleAccent] = splitTitle(hero.title);
       {titleLead} {titleAccent && <span class={classes.Accent}>{titleAccent}</span>}
     </h1>
 
-    <p class:list={[classes.Subtitle, "enter", "enter-3"]}>{hero.subtitle.prefix}</p>
+    <p class:list={[classes.Subtitle, "enter", "enter-3"]}>{hero.subtitle}</p>
 
     <div class:list={[classes.Actions, "enter", "enter-4"]}>
       <a class={classes.ScheduleButton} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">

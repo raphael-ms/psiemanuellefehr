@@ -5,7 +5,7 @@ import Base from "../layouts/Base.astro";
 import AuthorSnippet from "../components/AuthorSnippet.astro";
 import JsonLd from "../components/JsonLd.astro";
 import { formatDatePt, isoDate, readingTimePt } from "../data/blog";
-import { blogPostingSchema } from "../data/schema";
+import { blogPostingSchema, breadcrumbSchema } from "../data/schema";
 import classes from "../components/Article.module.css";
 
 // Articles are served at the site root (/<slug>/), as on the Gatsby site.
@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 }
 
 const { article } = Astro.props;
-const { title, description, date, categories, banner, keywords } = article.data;
+const { title, seoTitle, description, date, categories, banner, keywords } = article.data;
 const { Content } = await render(article);
 
 const url = new URL(Astro.url.pathname, Astro.site).href;
@@ -23,11 +23,23 @@ const bannerJpeg = banner ? await getImage({ src: banner.src, width: 1200, forma
 const bannerUrl = bannerJpeg ? new URL(bannerJpeg.src, Astro.site).href : undefined;
 ---
 
-<Base title={title} description={description} useTitleTemplate>
-  <JsonLd
-    slot="head"
-    data={blogPostingSchema({ title, description, image: bannerUrl, datePublished: isoDate(date), url, keywords })}
-  />
+<Base
+  title={seoTitle ?? title}
+  description={description}
+  useTitleTemplate
+  ogImage={bannerUrl}
+  articlePublishedTime={isoDate(date)}
+>
+  <Fragment slot="head">
+    <JsonLd data={blogPostingSchema({ title, description, image: bannerUrl, datePublished: isoDate(date), url, keywords })} />
+    <JsonLd
+      data={breadcrumbSchema([
+        { name: "Início", url: new URL("/", Astro.site).href },
+        { name: "Blog", url: new URL("/blog/", Astro.site).href },
+        { name: seoTitle ?? title, url },
+      ])}
+    />
+  </Fragment>
 
   <article class={classes.Article}>
     <div class={classes.Breadcrumb}>

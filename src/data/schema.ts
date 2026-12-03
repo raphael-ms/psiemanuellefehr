@@ -12,28 +12,22 @@ export function webSiteSchema() {
     description: "Psicoterapia online com Terapia Cognitivo-Comportamental em Portugal e para a diáspora lusófona.",
     inLanguage: "pt-PT",
     publisher: { "@id": `${SITE_URL}/#person` },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/?s={search_term_string}` },
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 
-export function localBusinessSchema(props: { name?: string; description?: string; url?: string } = {}) {
+export function localBusinessSchema(props: { description?: string } = {}) {
   return {
     "@context": "https://schema.org",
     "@type": "MedicalBusiness",
     "@id": `${SITE_URL}/#organization`,
-    name: props.name || "Emanuelle Fehr - Psicóloga",
+    name: "Emanuelle Fehr - Psicóloga",
     description:
       props.description ||
       "Serviços de psicoterapia online com especialização em Terapia Cognitivo-Comportamental para ansiedade, depressão, PHDA e autoestima.",
-    url: props.url || SITE_URL,
+    url: SITE_URL,
     telephone: PHONE_E164,
     email: EMAIL,
     priceRange: "€€",
-    medicalSpecialty: "https://schema.org/Psychiatric",
     logo: { "@type": "ImageObject", url: `${SITE_URL}/emanuelle-fehr-profile.avif`, width: 400, height: 400 },
     image: `${SITE_URL}/emanuelle-fehr-profile.avif`,
     areaServed: [
@@ -48,13 +42,6 @@ export function localBusinessSchema(props: { name?: string; description?: string
       { "@type": "MedicalTherapy", name: "Terapia do Esquema" },
       { "@type": "MedicalTherapy", name: "Psicologia Intercultural" },
     ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "5",
-      reviewCount: "4",
-      bestRating: "5",
-      worstRating: "1",
-    },
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -164,8 +151,19 @@ export function blogPostingSchema(props: {
     ...(props.image && { image: props.image }),
     datePublished: props.datePublished,
     dateModified: props.datePublished,
-    author: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: "Emanuelle Fehr" },
+    inLanguage: "pt-PT",
+    mainEntityOfPage: { "@type": "WebPage", "@id": props.url },
     url: props.url,
+    author: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: "Emanuelle Fehr", url: `${SITE_URL}/about/` },
+    publisher: { "@id": `${SITE_URL}/#person` },
     ...(props.keywords && { keywords: props.keywords.join(", ") }),
+  };
+}
+
+export function breadcrumbSchema(items: { name: string; url: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: item.name, item: item.url })),
   };
 }

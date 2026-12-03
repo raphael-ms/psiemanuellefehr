@@ -1,0 +1,188 @@
+/* ── Testimonials: card wall (2-column masonry on desktop, swipe row on mobile) */
+
+.Lead {
+  margin: -1rem 0 2.5rem;
+  max-width: 52ch;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--subtext-color);
+}
+
+.Grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.Card {
+  position: relative;
+  padding: 2rem 2rem 1.75rem;
+  background: var(--card-background-color);
+  border: 1px solid var(--secondary-color);
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 2px var(--box-shadow-color);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+@media (hover: hover) {
+  .Card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(87, 135, 106, 0.35);
+    box-shadow: 0 18px 40px -18px var(--box-shadow-hover-color);
+  }
+}
+
+/* Big serif opening quote, in the brand sage */
+.Mark {
+  display: block;
+  height: 2.25rem;
+  margin-bottom: 0.5rem;
+  font-family: var(--heading-font);
+  font-size: 4.5rem;
+  line-height: 1;
+  color: var(--accent-light);
+}
+
+.Card figure {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.Highlight {
+  max-width: none;
+  margin-bottom: 1rem;
+  font-family: var(--heading-font);
+  font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.4rem);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--text-color);
+  text-wrap: pretty;
+}
+
+.Text {
+  max-width: none;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--subtext-color);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
+  overflow: hidden;
+}
+
+.Text[data-expanded] {
+  display: block;
+}
+
+.More {
+  align-self: flex-start;
+  margin: -0.9rem 0 1.5rem;
+  padding: 0;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-decoration-color: rgba(35, 70, 52, 0.3);
+  text-underline-offset: 0.25em;
+}
+
+.More:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Pinned to the bottom so authors line up across a row */
+.Author {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--secondary-color);
+}
+
+.More + .Author,
+blockquote + .Author {
+  margin-top: auto;
+}
+
+.Card blockquote {
+  margin-bottom: 1.5rem;
+}
+
+.Avatar {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  font-family: var(--heading-font);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--background-color);
+  background: var(--primary-color);
+}
+
+.Name {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-color);
+}
+
+.Meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--subtext-color);
+}
+
+.SwipeHint {
+  display: none;
+}
+
+/* Mobile: one row of cards, swiped horizontally with native scroll-snap */
+@media (max-width: 720px) {
+  .Grid {
+    display: flex;
+    grid-template-columns: none;
+    gap: 1rem;
+    margin-inline: -2.5rem;
+    padding: 0.25rem 2.5rem 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 2.5rem;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .Grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .Card {
+    flex: 0 0 86%;
+    margin-bottom: 0;
+    padding: 1.75rem 1.5rem 1.5rem;
+    scroll-snap-align: start;
+  }
+
+  .SwipeHint {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--subtext-color);
+  }
+}

@@ -1,9 +1,7 @@
 ---
-import "@splidejs/splide/dist/css/splide.min.css";
-import "../styles/testimonials.css";
-import quote from "../../content/images/blockquote.svg";
 import data from "../../content/sections/testimonials/testimonials.json";
 import Section from "./Section.astro";
+import classes from "./Testimonials.module.css";
 
 interface Props {
   sectionId: string;
@@ -11,77 +9,83 @@ interface Props {
 }
 const { sectionId, heading } = Astro.props;
 
-function getInitials(name: string): string {
-  const letters = name.match(/\p{L}/gu) ?? [];
-  return letters.slice(0, 2).join("").toUpperCase();
+// Country names for the flags used in testimonials.json
+const COUNTRIES: Record<string, string> = {
+  "🇵🇹": "Portugal",
+  "🇧🇷": "Brasil",
+  "🇩🇰": "Dinamarca",
+  "🇳🇱": "Países Baixos",
+  "🇨🇭": "Suíça",
+  "🇩🇪": "Alemanha",
+  "🇫🇷": "França",
+  "🇬🇧": "Reino Unido",
+  "🇪🇸": "Espanha",
+  "🇱🇺": "Luxemburgo",
+  "🇧🇪": "Bélgica",
+  "🇮🇪": "Irlanda",
+};
+
+function initials(name: string): string {
+  return (name.match(/\p{L}/gu) ?? []).slice(0, 2).join("").toUpperCase();
+}
+
+function listPt(items: string[]): string {
+  return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} e ${items.at(-1)}`;
 }
 
 const testimonials = data.testimonials.filter((t) => t.visible);
+const countries = [...new Set(testimonials.map((t) => COUNTRIES[t.countryEmoji]).filter(Boolean))];
 ---
 
 <Section anchor={sectionId} heading={heading}>
-  <div class="reveal">
-    <div class="testimonial-container">
-      <div class="slider-container">
-        <div aria-hidden="true">
-          <img class="top-quote quote" src={quote.src} alt="" width="56" height="56" />
-          <img class="bottom-quote quote" src={quote.src} alt="" width="56" height="56" />
-        </div>
+  {
+    countries.length > 0 && (
+      <p class={classes.Lead}>
+        O que dizem pacientes que acompanho online, a partir de {listPt(countries)}.
+      </p>
+    )
+  }
 
-        <div class="splide" aria-label="Depoimentos de pacientes" data-testimonials>
-          <div class="splide__track">
-            <ul class="splide__list">
-              {
-                testimonials.map((review) => (
-                  <li class="splide__slide">
-                    <figure class="content">
-                      <blockquote class="text">{review.text}</blockquote>
-                      <figcaption class="attribution">
-                        <span class="avatar" aria-hidden="true">{getInitials(review.name)}</span>
-                        <div class="person">
-                          <p class="user">
-                            {review.name}
-                            <span class="gender" aria-hidden="true">{review.gender}</span>
-                          </p>
-                          <p class="meta">
-                            <span class="flag" aria-hidden="true">{review.countryEmoji}</span>
-                            Paciente em terapia online
-                          </p>
-                        </div>
-                      </figcaption>
-                    </figure>
-                  </li>
-                ))
-              }
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <ul class:list={[classes.Grid, "reveal"]} aria-label="Depoimentos de pacientes">
+    {
+      testimonials.map((t) => (
+        <li class={classes.Card}>
+          <figure>
+            <span class={classes.Mark} aria-hidden="true">“</span>
+            <blockquote>
+              {t.highlight && <p class={classes.Highlight}>{t.highlight}</p>}
+              <p class={classes.Text} data-clamp>{t.text}</p>
+            </blockquote>
+            <button type="button" class={classes.More} data-more hidden aria-expanded="false">Ler mais</button>
+            <figcaption class={classes.Author}>
+              <span class={classes.Avatar} aria-hidden="true">{initials(t.name)}</span>
+              <span>
+                <span class={classes.Name}>{t.name}</span>
+                <span class={classes.Meta}>
+                  <span aria-hidden="true">{t.countryEmoji}</span>
+                  {COUNTRIES[t.countryEmoji] ? `${COUNTRIES[t.countryEmoji]} · ` : ""}Terapia online
+                </span>
+              </span>
+            </figcaption>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+  <p class={classes.SwipeHint} aria-hidden="true">Deslize para ver mais →</p>
 </Section>
 
 <script>
-  import Splide from "@splidejs/splide";
-
-  document.querySelectorAll<HTMLElement>("[data-testimonials]").forEach((el) => {
-    new Splide(el, {
-      perPage: 1,
-      speed: 600,
-      rewind: true,
-      rewindByDrag: true,
-      i18n: {
-        prev: "Depoimento anterior",
-        next: "Próximo depoimento",
-        first: "Ir para o primeiro depoimento",
-        last: "Ir para o último depoimento",
-        slideX: "Ir para o depoimento %s",
-        pageX: "Ir para a página %s",
-        carousel: "carrossel",
-        slide: "depoimento",
-        select: "Escolha o depoimento a mostrar",
-        slideLabel: "%s de %s",
-      },
-    }).mount();
+  // "Ler mais" only where the clamped text actually overflows
+  document.querySelectorAll<HTMLElement>("[data-clamp]").forEach((text) => {
+    const button = text.closest("figure")?.querySelector<HTMLButtonElement>("[data-more]");
+    if (!button || text.scrollHeight <= text.clientHeight + 1) return;
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      const expanded = button.getAttribute("aria-expanded") === "true";
+      text.toggleAttribute("data-expanded", !expanded);
+      button.setAttribute("aria-expanded", String(!expanded));
+      button.textContent = expanded ? "Ler mais" : "Ler menos";
+    });
   });
 </script>

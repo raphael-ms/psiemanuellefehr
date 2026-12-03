@@ -2,9 +2,7 @@
 title: "Autoestima: Como Ela se Forma e Como Fortalecê-la no Dia a Dia"
 description: "A autoestima é a base da nossa saúde emocional. Ela influencia nossas decisões, a forma como enfrentamos desafios, como nos posicionamos em relacionamentos e até mesmo como lidamos com a ansiedade. A boa notícia é que, embora seja moldada desde cedo, a autoestima pode ser fortalecida em qualquer fase da vida."
 date: "2025-11-30"
-slug: "/blog/autoestima-como-fortalecer"
 author: "Emanuelle Fehr"
-canonicalUrl: "https://www.psimanufehr.com/blog/autoestima-como-fortalecer"
 banner:
   src: "../../images/autoestima.avif"
   alt: "Mulher alegre"

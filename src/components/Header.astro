@@ -1,0 +1,97 @@
+---
+import Logo from "./Logo.astro";
+import { NAVIGATION } from "../data/site";
+import classes from "./Header.module.css";
+
+const { header: items, cta } = NAVIGATION;
+const MENU_ID = "mobile-menu";
+---
+
+<header class={classes.Header} data-header data-scrolled-class={classes.Scrolled} data-open-class={classes.MenuOpen}>
+  <div class={classes.ContentWrapper}>
+    <div class={classes.Brand}>
+      <a href="/" aria-label="Página inicial" data-close-menu>
+        <Logo class={classes.BrandLogo} />
+      </a>
+    </div>
+
+    <nav class={classes.TopNavigationBar} aria-label="Principal">
+      {items.map((item) => <a href={item.url} class={classes.NavLink}>{item.label}</a>)}
+    </nav>
+
+    <a href={cta.url} class={classes.CtaButton} target="_blank" rel="noopener noreferrer">{cta.label}</a>
+
+    <button
+      type="button"
+      class={classes.Burger}
+      aria-label="Abrir menu"
+      aria-expanded="false"
+      aria-controls={MENU_ID}
+      data-burger
+    >
+      <div></div>
+      <div></div>
+      <div></div>
+    </button>
+  </div>
+
+  <!-- Slide-in navigation (mobile). `inert` keeps it out of the tab order while closed. -->
+  <div id={MENU_ID} class={classes.SideBarWrapper} data-menu data-open-class={classes.Open} inert>
+    <nav class={classes.SideNavigationBar} aria-label="Menu">
+      {items.map((item) => <a href={item.url} class={classes.NavLink} data-close-menu>{item.label}</a>)}
+      <a href={cta.url} class={classes.CtaButton} target="_blank" rel="noopener noreferrer" data-close-menu>{cta.label}</a>
+    </nav>
+  </div>
+  <div class={classes.SideBarBackdrop} data-backdrop data-close-menu aria-hidden="true" hidden></div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-header]")!;
+  const burger = header.querySelector<HTMLButtonElement>("[data-burger]")!;
+  const menu = header.querySelector<HTMLElement>("[data-menu]")!;
+  const backdrop = header.querySelector<HTMLElement>("[data-backdrop]")!;
+  const scrolledClass = header.dataset.scrolledClass!;
+  const headerOpenClass = header.dataset.openClass!;
+  const menuOpenClass = menu.dataset.openClass!;
+
+  // Compact header once the page scrolls
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      header.classList.toggle(scrolledClass, window.scrollY > 24);
+      ticking = false;
+    });
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  // Mobile menu: lock page scroll, close on Escape, move focus in and back out
+  let open = false;
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key === "Escape") setOpen(false);
+  };
+
+  function setOpen(next: boolean) {
+    if (next === open) return;
+    open = next;
+    header.classList.toggle(headerOpenClass, open);
+    menu.classList.toggle(menuOpenClass, open);
+    menu.inert = !open;
+    backdrop.hidden = !open;
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open) {
+      menu.querySelector<HTMLElement>("a")?.focus();
+      document.addEventListener("keydown", onKeyDown);
+    } else {
+      document.removeEventListener("keydown", onKeyDown);
+      burger.focus();
+    }
+  }
+
+  burger.addEventListener("click", () => setOpen(!open));
+  header.querySelectorAll("[data-close-menu]").forEach((el) => el.addEventListener("click", () => setOpen(false)));
+</script>

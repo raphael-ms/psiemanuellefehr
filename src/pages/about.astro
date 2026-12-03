@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+import About from "../components/About.astro";
+import JsonLd from "../components/JsonLd.astro";
+import { personSchema } from "../data/schema";
+---
+
+<Base
+  title="Sobre Mim | Emanuelle Fehr - Psicóloga Online"
+  description="Conheça a formação e experiência clínica da psicóloga Emanuelle Fehr em Terapia Cognitivo-Comportamental e acompanhamento psicológico online."
+  showWhatsAppButton
+>
+  <JsonLd
+    slot="head"
+    data={personSchema({
+      description:
+        "Psicóloga clínica com Mestrado pela Universidade de Coimbra, especialista em TCC, ACT e Terapia de Esquemas. Atendimento online em português.",
+    })}
+  />
+  <About />
+</Base>

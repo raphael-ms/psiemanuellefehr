@@ -1,0 +1,32 @@
+---
+// Home-page "Formação profissional": text from content/sections/about/about.md
+import { Image } from "astro:assets";
+import { Content, frontmatter } from "../../content/sections/about/about.md";
+import photo from "../../content/images/profissional.avif";
+import Section from "./Section.astro";
+import classes from "./AboutMd.module.css";
+
+interface Props {
+  sectionId: string;
+  heading?: string;
+}
+const { sectionId, heading } = Astro.props;
+---
+
+<div class="reveal">
+  <Section anchor={sectionId} heading={heading}>
+    <div class={classes.About}>
+      <div class={classes.Description}><Content /></div>
+      <div class:list={[classes.ImageWrapper, "reveal"]}>
+        <Image
+          src={photo}
+          alt={frontmatter.imageAlt || "Emanuelle Fehr"}
+          class={classes.Image}
+          widths={[288, 576]}
+          sizes="18rem"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </Section>
+</div>

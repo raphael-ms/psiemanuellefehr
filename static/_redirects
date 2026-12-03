@@ -1,1 +1,6 @@
 /sitemap.xml    /sitemap-index.xml    301
+
+# Articles live at the site root; the old frontmatter advertised /blog/<slug>
+/blog/autoestima-como-fortalecer    /autoestima-como-fortalecer/    301
+/blog/conexao-emocional    /conexao-emocional/    301
+/blog/tenho-perturbacao-de-deficit-de-atencao-e-hiperatividade    /tenho-perturbacao-de-deficit-de-atencao-e-hiperatividade/    301

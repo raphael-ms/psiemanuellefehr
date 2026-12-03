@@ -1,0 +1,124 @@
+---
+import "@fontsource-variable/fraunces/opsz.css";
+import "@fontsource-variable/fraunces/opsz-italic.css";
+import "@fontsource-variable/dm-sans/opsz.css";
+import "@fontsource-variable/dm-sans/opsz-italic.css";
+import "../styles/global.css";
+import "../styles/animations.css";
+import "../styles/theme.css";
+
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import FloatingWhatsAppButton from "../components/FloatingWhatsAppButton.astro";
+import { SITE } from "../data/site";
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Wraps the title as "Emanuelle Fehr · Psicóloga Online - <title>" */
+  useTitleTemplate?: boolean;
+  noIndex?: boolean;
+  /** Absolute URL of the social preview image; defaults to /og-image.jpg */
+  ogImage?: string;
+  showWhatsAppButton?: boolean;
+}
+
+const { title, useTitleTemplate = false, noIndex = false, showWhatsAppButton = false } = Astro.props;
+const description = Astro.props.description ?? SITE.description;
+const fullTitle = useTitleTemplate ? SITE.titleTemplate.replace("%s", title) : title;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = Astro.props.ogImage ?? new URL(SITE.ogImage, Astro.site).href;
+const GA_MEASUREMENT_ID = SITE.gaMeasurementId;
+const isProduction = import.meta.env.PROD;
+---
+
+<!doctype html>
+<html lang={SITE.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {noIndex && <meta name="robots" content="noindex" />}
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="pt_PT" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Emanuelle Fehr, psicóloga clínica" />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="google-site-verification" content={SITE.googleSiteVerification} />
+    <meta name="theme-color" content={SITE.themeColor} />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/icons/icon-192x192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+
+    {
+      isProduction && (
+        <>
+          {/* Google Consent Mode v2 + gtag.js — unchanged from the Gatsby site (gatsby-ssr.js) */}
+          <link rel="preconnect" href="https://www.googletagmanager.com" />
+          <script is:inline>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+window.gatsbyPluginGDPRCookiesOptions = window.gatsbyPluginGDPRCookiesOptions || { environments: [] };
+// TEMP: analytics_storage forced granted for traffic investigation week.
+// Revert to: analytics_storage: hasConsent ? 'granted' : 'denied'
+// var hasConsent = /(?:^|; )gatsby-gdpr-google-analytics=true/.test(document.cookie);
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'granted',
+  wait_for_update: 500
+});
+gtag('set', 'url_passthrough', true);
+gtag('set', 'ads_data_redaction', true);
+          </script>
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}></script>
+          <script is:inline define:vars={{ GA_MEASUREMENT_ID }}>
+gtag('js', new Date());
+gtag('config', GA_MEASUREMENT_ID, { anonymize_ip: true, send_page_view: false });
+          </script>
+        </>
+      )
+    }
+
+    <slot name="head" />
+  </head>
+  <body>
+    <div class="layout">
+      <Header />
+      <main>
+        <slot />
+      </main>
+      <Footer />
+    </div>
+    {showWhatsAppButton && <FloatingWhatsAppButton />}
+
+    {
+      isProduction && (
+        <script is:inline define:vars={{ GA_MEASUREMENT_ID }}>
+// page_view is sent manually (send_page_view: false), as gatsby-browser.js did on each page load
+if (typeof window.gtag === "function") {
+  window.gtag("event", "page_view", {
+    page_path: location.pathname + location.search + location.hash,
+    page_location: location.href,
+    page_title: document.title,
+    send_to: GA_MEASUREMENT_ID,
+  });
+}
+        </script>
+      )
+    }
+  </body>
+</html>

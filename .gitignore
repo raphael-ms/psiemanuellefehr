@@ -8,10 +8,13 @@ node_modules
 
 # production
 build
+dist
+# Gatsby leftovers (old build output and cache)
 public
 
 #development
 .cache
+.astro
 .husky
 .vscode
 

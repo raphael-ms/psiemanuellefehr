@@ -1,0 +1,100 @@
+---
+import { Picture } from "astro:assets";
+import heroImage from "../../content/images/heroimage.jpeg";
+import hero from "../../content/sections/hero/hero.json";
+import { ERS_NUMBER, OPP_NUMBER, OPP_VERIFY_URL, WHATSAPP_URL } from "../data/contact";
+import Section from "./Section.astro";
+import classes from "./Hero.module.css";
+
+/**
+ * Splits the title so its last clause can be set in the accent colour:
+ * "Psicoterapia online em português," + <span>"onde quer que esteja."</span>
+ */
+function splitTitle(title: string): [string, string] {
+  const i = title.lastIndexOf(",");
+  return i === -1 ? [title, ""] : [title.slice(0, i + 1), title.slice(i + 1).trim()];
+}
+
+// Key facts, all stated elsewhere on the site
+const FACTS = [
+  { value: "15 min", label: "primeira conversa gratuita" },
+  { value: "50 min", label: "por sessão, por videochamada" },
+  { value: "Desde 2020", label: "em prática clínica" },
+];
+
+const [titleLead, titleAccent] = splitTitle(hero.title);
+---
+
+<Section anchor="hero" class={classes.HeroContainer}>
+  <div class={classes.Hero}>
+    <p class:list={[classes.Intro, "enter"]}>
+      <span class={classes.Dot} aria-hidden="true"></span>
+      {hero.intro}
+    </p>
+
+    <h1 class:list={[classes.Title, "enter", "enter-2"]}>
+      {titleLead} {titleAccent && <span class={classes.Accent}>{titleAccent}</span>}
+    </h1>
+
+    <p class:list={[classes.Subtitle, "enter", "enter-3"]}>{hero.subtitle.prefix}</p>
+
+    <div class:list={[classes.Actions, "enter", "enter-4"]}>
+      <a class={classes.ScheduleButton} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+        Marcar sessão gratuita de 15 min
+        <span class={classes.ButtonArrow} aria-hidden="true">→</span>
+      </a>
+      <a class={classes.SecondaryLink} href="#como-funciona">Como funciona</a>
+    </div>
+
+    <dl class:list={[classes.Facts, "enter", "enter-4"]}>
+      {
+        FACTS.map((fact) => (
+          <div class={classes.Fact}>
+            <dt>{fact.value}</dt>
+            <dd>{fact.label}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+
+  {/* No entrance animation on the photo: it is the page's LCP element */}
+  <div class={classes.Visual}>
+    <div class={classes.Frame}>
+      <Picture
+        src={heroImage}
+        alt="Emanuelle Fehr, psicóloga clínica, sorrindo no seu consultório online"
+        class={classes.Photo}
+        width={640}
+        height={800}
+        widths={[464, 704, 928]}
+        sizes="(max-width: 900px) min(82vw, 22rem), 29rem"
+        fit="cover"
+        position="top"
+        formats={["avif", "webp"]}
+        quality={60}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+
+    <a
+      class={classes.Badge}
+      href={OPP_VERIFY_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Psicóloga registada na OPP nº ${OPP_NUMBER} e na ERS ${ERS_NUMBER}. Verificar no site da Ordem dos Psicólogos (abre num novo separador)`}
+    >
+      <span class={classes.BadgeIcon} aria-hidden="true">
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </span>
+      <span>
+        <strong>Psicóloga registada</strong>
+        <span class={classes.BadgeSub}>OPP nº {OPP_NUMBER} · ERS {ERS_NUMBER}</span>
+      </span>
+      <span class={classes.BadgeArrow} aria-hidden="true">↗</span>
+    </a>
+  </div>
+</Section>

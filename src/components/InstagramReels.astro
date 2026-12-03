@@ -1,0 +1,56 @@
+---
+import Section from "./Section.astro";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "../data/contact";
+import classes from "./InstagramReels.module.css";
+
+interface Props {
+  sectionId: string;
+  heading?: string;
+}
+const { sectionId, heading } = Astro.props;
+
+// Thumbnails live in /static/reels/ (served at /reels/...). If a file is
+// missing, the tile falls back to a branded gradient with a play affordance.
+const REELS = [
+  { url: "https://www.instagram.com/p/DX7KdcmIzZF/", thumb: "/reels/reel-1.jpg" },
+  { url: "https://www.instagram.com/p/DYfPrTDOy_e/", thumb: "/reels/reel-2.jpg" },
+  { url: "https://www.instagram.com/p/DayMapDumzr/", thumb: "/reels/reel-3.jpg" },
+  { url: "https://www.instagram.com/p/DcwTu0Bua-n/", thumb: "/reels/reel-4.jpg" },
+];
+---
+
+<Section anchor={sectionId} heading={heading} class={classes.Reels}>
+  <div class="reveal">
+    <p class={classes.Intro}>
+      Partilho reflexões e recursos sobre saúde mental no Instagram. Espreite para conhecer o meu trabalho antes do
+      nosso primeiro encontro.
+    </p>
+
+    <ul class={classes.Grid}>
+      {
+        REELS.map((reel, i) => (
+          <li>
+            <a
+              class={classes.Reel}
+              href={reel.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Ver reel ${i + 1} no Instagram (abre num novo separador)`}
+            >
+              <img class={classes.Thumb} src={reel.thumb} alt="" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+              <span class={classes.Play} aria-hidden="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M8 5v14l11-7z" fill="currentColor" />
+                </svg>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <a class={classes.ProfileLink} href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+      Ver perfil {INSTAGRAM_HANDLE}
+    </a>
+  </div>
+</Section>

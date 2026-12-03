@@ -1,0 +1,11 @@
+---
+import classes from "./Logo.module.css";
+
+interface Props {
+  color?: string;
+  class?: string;
+}
+const { color, class: extra } = Astro.props;
+---
+
+<div class:list={[classes.Logo, extra]} style={color ? `color: ${color}` : undefined}>Emanuelle Fehr</div>

@@ -1,0 +1,21 @@
+---
+import Section from "./Section.astro";
+import { STEPS } from "../data/services";
+import { WHATSAPP_URL } from "../data/contact";
+import classes from "./Services.module.css";
+---
+
+<Section anchor="como-funciona" heading="Como funciona">
+  <ol class:list={[classes.Steps, "reveal"]}>
+    {
+      STEPS.map((step, i) => (
+        <li class={classes.Step}>
+          <span class={classes.StepNumber} aria-hidden="true">{i + 1}</span>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+  <a class={classes.Cta} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Marcar sessão gratuita de 15 min</a>
+</Section>

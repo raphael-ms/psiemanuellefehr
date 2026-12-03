@@ -1,0 +1,18 @@
+---
+import Section from "./Section.astro";
+import { AREAS } from "../data/services";
+import classes from "./Services.module.css";
+---
+
+<Section anchor="servicos" heading="Como posso ajudar">
+  <ul class:list={[classes.Areas, "reveal"]}>
+    {
+      AREAS.map((area) => (
+        <li class={classes.Area}>
+          <h3>{area.title}</h3>
+          <p>{area.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

@@ -1,5 +1,12 @@
 [build]
-  # `gatsby clean` wipes .cache/ and public/ before each build so component
-  # shadowing and plugin/config changes can't be served from a stale incremental
-  # cache (which previously shipped an old CookieBar chunk and crashed on accept).
-  command = "gatsby clean && gatsby build"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Hashed build assets never change: cache them for a year
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

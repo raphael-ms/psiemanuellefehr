@@ -1,0 +1,14 @@
+---
+import { Image } from "astro:assets";
+import avatar from "../../content/images/profile.png";
+import { SITE } from "../data/site";
+import classes from "./AuthorSnippet.module.css";
+---
+
+<div class={classes.AuthorSnippet}>
+  <Image src={avatar} alt={SITE.author} class={classes.Avatar} width={100} height={100} densities={[1, 2]} fit="cover" loading="lazy" />
+  <div class={classes.Description}>
+    <span class={classes.WrittenBy}>Escrito por <u>{SITE.author}</u></span>
+    <p class={classes.Bio}>{SITE.bio}</p>
+  </div>
+</div>

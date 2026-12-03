@@ -1,0 +1,40 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { formatDatePt, isoDate, readingTimePt } from "../data/blog";
+import classes from "./ArticleCard.module.css";
+
+interface Props {
+  article: CollectionEntry<"articles">;
+}
+const { article } = Astro.props;
+const { title, date, categories, banner } = article.data;
+---
+
+<a class={classes.CardLink} href={`/${article.id}/`}>
+  <article class={classes.Card}>
+    <div class={classes.Banner}>
+      {
+        banner && (
+          <Image
+            class={classes.Image}
+            src={banner.src}
+            alt=""
+            widths={[400, 800]}
+            sizes="(max-width: 600px) 100vw, 22rem"
+            loading="lazy"
+            style="object-fit: cover"
+          />
+        )
+      }
+    </div>
+    <div class={classes.Description}>
+      <span class={classes.Category}>{categories.join(" · ")}</span>
+      <h3 class={classes.Title}>{title}</h3>
+      <p class={classes.Details}>
+        <time datetime={isoDate(date)}>{formatDatePt(date)}</time>
+        <span class={classes.ReadingTime}>{readingTimePt(article.body ?? "")}</span>
+      </p>
+    </div>
+  </article>
+</a>

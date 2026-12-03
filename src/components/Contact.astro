@@ -1,0 +1,45 @@
+---
+import { Image } from "astro:assets";
+import avatar from "../../content/images/profile.png";
+import contact from "../../content/sections/contact/contact.json";
+import { PHONE_DISPLAY, WHATSAPP_URL } from "../data/contact";
+import Section from "./Section.astro";
+import classes from "./Contact.module.css";
+
+interface Props {
+  sectionId: string;
+  heading?: string;
+}
+const { sectionId, heading } = Astro.props;
+---
+
+<Section anchor={sectionId} heading={heading} class={classes.Contact}>
+  <div class="reveal">
+    {contact.description && <p class={classes.Description}>{contact.description}</p>}
+
+    <div class={classes.Card}>
+      <Image
+        class={classes.Avatar}
+        src={avatar}
+        alt={contact.image.alt}
+        width={112}
+        height={112}
+        densities={[1, 2]}
+        fit="cover"
+        loading="lazy"
+      />
+
+      <div class={classes.Details}>
+        <div class={classes.Info}>
+          <p class={classes.Name}>{contact.name}</p>
+          <div class={classes.Methods}>
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">{PHONE_DISPLAY}</a>
+          </div>
+        </div>
+
+        <a class={classes.Cta} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Marcar pelo WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</Section>

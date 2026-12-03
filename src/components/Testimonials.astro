@@ -1,0 +1,87 @@
+---
+import "@splidejs/splide/dist/css/splide.min.css";
+import "../styles/testimonials.css";
+import quote from "../../content/images/blockquote.svg";
+import data from "../../content/sections/testimonials/testimonials.json";
+import Section from "./Section.astro";
+
+interface Props {
+  sectionId: string;
+  heading?: string;
+}
+const { sectionId, heading } = Astro.props;
+
+function getInitials(name: string): string {
+  const letters = name.match(/\p{L}/gu) ?? [];
+  return letters.slice(0, 2).join("").toUpperCase();
+}
+
+const testimonials = data.testimonials.filter((t) => t.visible);
+---
+
+<Section anchor={sectionId} heading={heading}>
+  <div class="reveal">
+    <div class="testimonial-container">
+      <div class="slider-container">
+        <div aria-hidden="true">
+          <img class="top-quote quote" src={quote.src} alt="" width="56" height="56" />
+          <img class="bottom-quote quote" src={quote.src} alt="" width="56" height="56" />
+        </div>
+
+        <div class="splide" aria-label="Depoimentos de pacientes" data-testimonials>
+          <div class="splide__track">
+            <ul class="splide__list">
+              {
+                testimonials.map((review) => (
+                  <li class="splide__slide">
+                    <figure class="content">
+                      <blockquote class="text">{review.text}</blockquote>
+                      <figcaption class="attribution">
+                        <span class="avatar" aria-hidden="true">{getInitials(review.name)}</span>
+                        <div class="person">
+                          <p class="user">
+                            {review.name}
+                            <span class="gender" aria-hidden="true">{review.gender}</span>
+                          </p>
+                          <p class="meta">
+                            <span class="flag" aria-hidden="true">{review.countryEmoji}</span>
+                            Paciente em terapia online
+                          </p>
+                        </div>
+                      </figcaption>
+                    </figure>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<script>
+  import Splide from "@splidejs/splide";
+
+  document.querySelectorAll<HTMLElement>("[data-testimonials]").forEach((el) => {
+    new Splide(el, {
+      perPage: 1,
+      speed: 600,
+      rewind: true,
+      rewindByDrag: true,
+      i18n: {
+        prev: "Depoimento anterior",
+        next: "Próximo depoimento",
+        first: "Ir para o primeiro depoimento",
+        last: "Ir para o último depoimento",
+        slideX: "Ir para o depoimento %s",
+        pageX: "Ir para a página %s",
+        carousel: "carrossel",
+        slide: "depoimento",
+        select: "Escolha o depoimento a mostrar",
+        slideLabel: "%s de %s",
+      },
+    }).mount();
+  });
+</script>

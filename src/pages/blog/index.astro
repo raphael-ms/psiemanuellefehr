@@ -1,0 +1,86 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Section from "../../components/Section.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import classes from "../../components/ArticleListing.module.css";
+
+const ARTICLES_PER_PAGE = 9;
+
+const articles = (await getCollection("articles")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const counts = new Map<string, number>();
+articles.forEach((a) => a.data.categories.forEach((c) => counts.set(c, (counts.get(c) ?? 0) + 1)));
+const categories = [...counts.entries()].map(([label, count]) => ({ label, count })).sort((a, b) => b.count - a.count);
+---
+
+<Base
+  title="Blog"
+  description="Artigos da psicóloga Emanuelle Fehr sobre saúde mental, ansiedade, autoestima, PHDA e relações."
+  useTitleTemplate
+>
+  <Section anchor="blog" heading="Blog">
+    <p class={classes.Intro}>Reflexões e ferramentas práticas sobre saúde mental, escritas para o dia a dia.</p>
+
+    {
+      categories.length > 1 && (
+        <div class={classes.Filter} role="group" aria-label="Filtrar por tema" data-blog-filter>
+          {categories.map(({ label, count }) => (
+            <button type="button" class={classes.Option} aria-pressed="false" data-category={label}>
+              {label} <span class={classes.Count}>{count}</span>
+            </button>
+          ))}
+        </div>
+      )
+    }
+
+    <ul class={classes.Listing} data-blog-list data-page-size={ARTICLES_PER_PAGE}>
+      {
+        articles.map((article, i) => (
+          <li data-categories={JSON.stringify(article.data.categories)} hidden={i >= ARTICLES_PER_PAGE}>
+            <ArticleCard article={article} />
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class={classes.LoadMore} data-load-more-wrapper hidden={articles.length <= ARTICLES_PER_PAGE}>
+      <button type="button" class={classes.Option} data-load-more>Ver mais artigos</button>
+    </div>
+  </Section>
+</Base>
+
+<script>
+  const list = document.querySelector<HTMLElement>("[data-blog-list]");
+  if (list) {
+    const pageSize = Number(list.dataset.pageSize);
+    const items = [...list.querySelectorAll<HTMLLIElement>(":scope > li")];
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-blog-filter] [data-category]")];
+    const moreWrapper = document.querySelector<HTMLElement>("[data-load-more-wrapper]")!;
+    let shown = pageSize;
+
+    const render = () => {
+      const selected = buttons.filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.dataset.category);
+      const matching = items.filter((li) => {
+        if (selected.length === 0) return true;
+        const cats: string[] = JSON.parse(li.dataset.categories ?? "[]");
+        return cats.some((c) => selected.includes(c));
+      });
+      items.forEach((li) => (li.hidden = true));
+      matching.slice(0, shown).forEach((li) => (li.hidden = false));
+      moreWrapper.hidden = matching.length <= shown;
+    };
+
+    buttons.forEach((button) =>
+      button.addEventListener("click", () => {
+        const pressed = button.getAttribute("aria-pressed") === "true";
+        button.setAttribute("aria-pressed", String(!pressed));
+        render();
+      })
+    );
+    document.querySelector("[data-load-more]")?.addEventListener("click", () => {
+      shown += 6;
+      render();
+    });
+  }
+</script>

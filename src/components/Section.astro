@@ -1,0 +1,19 @@
+---
+import classes from "./Section.module.css";
+
+interface Props {
+  anchor?: string;
+  heading?: string;
+  class?: string;
+}
+
+const { anchor, heading, class: extra } = Astro.props;
+const title = heading?.trim();
+---
+
+<section id={anchor} class={classes.Section}>
+  <div class:list={[extra, classes.ContentWrapper]}>
+    {title && <h2 class={classes.Heading}>{title}</h2>}
+    <slot />
+  </div>
+</section>

@@ -1,6 +1,6 @@
 // JSON-LD structured data, rendered by <JsonLd />.
 import { EMAIL, PHONE_E164, SITE_URL } from "./contact";
-import { FAQ } from "./faq";
+import { FAQ, type FaqEntry } from "./faq";
 
 export function webSiteSchema() {
   return {
@@ -35,6 +35,9 @@ export function localBusinessSchema(props: { description?: string } = {}) {
       { "@type": "Country", name: "Netherlands" },
       { "@type": "Country", name: "Denmark" },
       { "@type": "Country", name: "Switzerland" },
+      { "@type": "Country", name: "Luxembourg" },
+      { "@type": "Country", name: "France" },
+      { "@type": "Country", name: "United Kingdom" },
     ],
     availableService: [
       { "@type": "MedicalTherapy", name: "Terapia Cognitivo-Comportamental (TCC)" },
@@ -122,12 +125,13 @@ export function personSchema(props: { description?: string } = {}) {
   };
 }
 
-// Must be rendered only on pages that also render the visible <Faq /> section.
-export function faqPageSchema() {
+// Must be rendered only on pages that also render the visible <Faq /> section
+// with the same items.
+export function faqPageSchema(items: FaqEntry[] = FAQ) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: FAQ.map(({ q, a }) => ({
+    mainEntity: items.map(({ q, a }) => ({
       "@type": "Question",
       name: q,
       acceptedAnswer: { "@type": "Answer", text: a },
@@ -165,5 +169,44 @@ export function breadcrumbSchema(items: { name: string; url: string }[]) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: item.name, item: item.url })),
+  };
+}
+
+/** A health-information page (condition, self-test, or service page). */
+export function medicalWebPageSchema(props: {
+  name: string;
+  description: string;
+  url: string;
+  /** Condition the page is about, e.g. "Ansiedade" */
+  about?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    name: props.name,
+    description: props.description,
+    url: props.url,
+    inLanguage: "pt-PT",
+    ...(props.about && { about: { "@type": "MedicalCondition", name: props.about } }),
+    author: { "@id": `${SITE_URL}/#person` },
+    reviewedBy: { "@id": `${SITE_URL}/#person` },
+    publisher: { "@id": `${SITE_URL}/#person` },
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+  };
+}
+
+/** The online therapy service as offered to people living in a given country. */
+export function serviceSchema(props: { name: string; description: string; url: string; country: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: props.name,
+    description: props.description,
+    url: props.url,
+    serviceType: "Psicoterapia online em português",
+    availableChannel: { "@type": "ServiceChannel", serviceUrl: props.url, name: "Videochamada" },
+    areaServed: { "@type": "Country", name: props.country },
+    provider: { "@id": `${SITE_URL}/#organization` },
+    inLanguage: "pt-PT",
   };
 }

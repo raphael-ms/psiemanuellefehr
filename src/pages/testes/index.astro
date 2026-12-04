@@ -1,0 +1,59 @@
+---
+import Base from "../../layouts/Base.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import CrisisResources from "../../components/CrisisResources.astro";
+import JsonLd from "../../components/JsonLd.astro";
+import { SELF_TESTS } from "../../data/selfTests";
+import { breadcrumbSchema } from "../../data/schema";
+import classes from "../../components/Landing.module.css";
+
+const url = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<Base
+  title="Rastreio de Sintomas: Questionários Gratuitos"
+  description="Questionários validados e gratuitos para rastrear ansiedade (GAD-7), depressão (PHQ-9) e PHDA em adultos (ASRS). Anónimos: as respostas ficam no seu dispositivo."
+  useTitleTemplate
+>
+  <JsonLd
+    slot="head"
+    data={breadcrumbSchema([
+      { name: "Início", url: new URL("/", Astro.site).href },
+      { name: "Rastreio de Sintomas", url },
+    ])}
+  />
+
+  <div class={classes.Page}>
+    <header class={classes.Intro}>
+      <span class={classes.Eyebrow}>Gratuito · Anónimo · 2 a 3 minutos</span>
+      <h1>Rastreio de Sintomas</h1>
+      <p class={classes.Lead}>
+        Questionários validados cientificamente e usados por profissionais de saúde em todo o mundo. Podem ajudar a pôr
+        em palavras o que está a sentir e a decidir se faz sentido procurar apoio.
+      </p>
+    </header>
+
+    <ul class={classes.Cards}>
+      {
+        SELF_TESTS.map((t) => (
+          <li>
+            <a class={classes.Card} href={`/testes/${t.slug}/`}>
+              <strong>{t.title}</strong>
+              <span>{t.description.split(".")[0]}.</span>
+              <span class={classes.CardMeta}>{t.items.length} perguntas →</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class={classes.Note}>
+      Estes questionários são ferramentas de rastreio e <strong>não substituem uma avaliação clínica</strong>. As suas
+      respostas são calculadas no seu dispositivo e não são enviadas nem guardadas.
+    </p>
+
+    <CrisisResources />
+
+    <CtaBand />
+  </div>
+</Base>

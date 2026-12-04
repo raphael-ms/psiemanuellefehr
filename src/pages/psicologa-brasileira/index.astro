@@ -1,0 +1,84 @@
+---
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import JsonLd from "../../components/JsonLd.astro";
+import { COUNTRY_PAGES } from "../../data/countries";
+import { WHATSAPP_URL } from "../../data/contact";
+import { breadcrumbSchema, faqPageSchema } from "../../data/schema";
+import type { FaqEntry } from "../../data/faq";
+import classes from "../../components/Landing.module.css";
+
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const faq: FaqEntry[] = [
+  {
+    q: "Atende brasileiros e portugueses em qualquer país?",
+    a: "Sim. As sessões são online e em português, por isso pode participar a partir de qualquer país, desde que tenha um local privado e uma ligação à internet estável.",
+  },
+  {
+    q: "Os horários adaptam-se ao meu fuso horário?",
+    a: "As consultas decorrem de segunda a sexta, entre as 9h e as 20h (hora de Lisboa). Na maior parte da Europa a diferença é de zero ou uma hora, o que facilita encontrar um horário.",
+  },
+  {
+    q: "As sessões online têm o mesmo sigilo que as presenciais?",
+    a: "Sim. O sigilo profissional é o mesmo, nos termos do Código Deontológico da Ordem dos Psicólogos Portugueses.",
+  },
+];
+---
+
+<Base
+  title="Psicóloga Brasileira no Estrangeiro | Terapia Online em Português"
+  description="Psicóloga brasileira com psicoterapia online em português para brasileiros e portugueses que vivem fora: Suíça, Luxemburgo, França, Reino Unido, Países Baixos, Dinamarca e outros países."
+  showWhatsAppButton
+>
+  <Fragment slot="head">
+    <JsonLd data={faqPageSchema(faq)} />
+    <JsonLd
+      data={breadcrumbSchema([
+        { name: "Início", url: new URL("/", Astro.site).href },
+        { name: "Psicóloga brasileira no estrangeiro", url },
+      ])}
+    />
+  </Fragment>
+
+  <div class={classes.Page}>
+    <header class={classes.Intro}>
+      <span class={classes.Eyebrow}>Diáspora lusófona</span>
+      <h1>Psicóloga brasileira para quem vive no estrangeiro</h1>
+      <p class={classes.Lead}>
+        Para brasileiros e portugueses, onde quer que a vida vos tenha levado. Terapia online, na sua língua, com uma
+        psicóloga brasileira registada na Ordem dos Psicólogos Portugueses.
+      </p>
+      <div class={classes.IntroCta}>
+        <a class={classes.CtaButton} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+          Marcar videochamada gratuita
+        </a>
+      </div>
+    </header>
+
+    <ul class={classes.Cards}>
+      {
+        COUNTRY_PAGES.map((c) => (
+          <li>
+            <a class={classes.Card} href={`/psicologa-brasileira/${c.slug}/`}>
+              <strong>{c.country}</strong>
+              <span>{c.cities}</span>
+              <span class={classes.CardMeta}>Psicóloga brasileira {c.inCountry} →</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class={classes.Note}>
+      Vive noutro país? As sessões funcionam da mesma forma em qualquer lugar do mundo. Fale comigo e encontramos um
+      horário compatível com o seu fuso horário.
+    </p>
+  </div>
+
+  <Faq sectionId="perguntas" items={faq} />
+
+  <div class={classes.Page}>
+    <CtaBand />
+  </div>
+</Base>

@@ -20,6 +20,7 @@ export const NAVIGATION = {
   header: [
     { label: "Sobre Mim", url: "/about/" },
     { label: "Psicoterapia Online", url: "/online-therapy/" },
+    { label: "Rastreio de Sintomas", url: "/testes/" },
     { label: "Blog", url: "/blog/" },
   ],
   cta: { label: "Marcar consulta", url: WHATSAPP_URL },

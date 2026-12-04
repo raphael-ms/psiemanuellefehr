@@ -1,0 +1,102 @@
+---
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import JsonLd from "../../components/JsonLd.astro";
+import { AREA_PAGES, type AreaPage } from "../../data/areas";
+import { SELF_TESTS } from "../../data/selfTests";
+import { WHATSAPP_URL } from "../../data/contact";
+import { breadcrumbSchema, faqPageSchema, medicalWebPageSchema } from "../../data/schema";
+import classes from "../../components/Landing.module.css";
+
+export function getStaticPaths() {
+  return AREA_PAGES.map((area) => ({ params: { slug: area.slug }, props: { area } }));
+}
+
+const { area } = Astro.props as { area: AreaPage };
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const test = area.testSlug ? SELF_TESTS.find((t) => t.slug === area.testSlug) : undefined;
+const others = AREA_PAGES.filter((a) => a.slug !== area.slug);
+---
+
+<Base title={area.seoTitle} description={area.description} showWhatsAppButton>
+  <Fragment slot="head">
+    <JsonLd data={medicalWebPageSchema({ name: area.seoTitle, description: area.description, url, about: area.condition })} />
+    <JsonLd data={faqPageSchema(area.faq)} />
+    <JsonLd
+      data={breadcrumbSchema([
+        { name: "Início", url: new URL("/", Astro.site).href },
+        { name: "Como posso ajudar", url: new URL("/#servicos", Astro.site).href },
+        { name: area.name, url },
+      ])}
+    />
+  </Fragment>
+
+  <div class={classes.Page}>
+    <nav aria-label="Navegação estrutural">
+      <ol class={classes.Crumbs}>
+        <li><a href="/">Início</a></li>
+        <li><a href="/#servicos">Como posso ajudar</a></li>
+        <li aria-current="page">{area.name}</li>
+      </ol>
+    </nav>
+
+    <header class={classes.Intro}>
+      <span class={classes.Eyebrow}>Psicoterapia online em português</span>
+      <h1>{area.title}</h1>
+      <p class={classes.Lead}>{area.lead}</p>
+      <div class={classes.IntroCta}>
+        <a class={classes.CtaButton} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+          Marcar videochamada gratuita
+        </a>
+        {test && <a class={classes.TextLink} href={`/testes/${test.slug}/`}>Fazer o questionário {test.shortName}</a>}
+      </div>
+    </header>
+
+    <section class:list={[classes.Block, "reveal"]}>
+      <h2>{area.signsHeading}</h2>
+      <ul class={classes.Checklist}>
+        {area.signs.map((s) => <li>{s}</li>)}
+      </ul>
+    </section>
+
+    <section class:list={[classes.Block, "reveal"]}>
+      <h2>{area.helpHeading}</h2>
+      {area.help.map((p) => <p>{p}</p>)}
+      <p>
+        As sessões têm cerca de 50 minutos e decorrem por videochamada, em português, num espaço seguro e
+        confidencial. Saiba mais sobre <a class={classes.TextLink} href="/online-therapy/">como funciona a psicoterapia online</a>.
+      </p>
+    </section>
+
+    {
+      area.articleSlug && (
+        <p class={classes.Note}>
+          Leia também no blog: <a class={classes.TextLink} href={`/${area.articleSlug}/`}>o artigo sobre {area.name.toLowerCase()}</a>.
+        </p>
+      )
+    }
+  </div>
+
+  <Faq sectionId="perguntas" heading={`Perguntas frequentes sobre ${area.name.toLowerCase()}`} items={area.faq} />
+
+  <div class={classes.Page}>
+    <CtaBand />
+
+    <section class={classes.Block}>
+      <h2>Outras áreas de acompanhamento</h2>
+    </section>
+    <ul class={classes.Cards}>
+      {
+        others.map((a) => (
+          <li>
+            <a class={classes.Card} href={`/terapia/${a.slug}/`}>
+              <strong>{a.name}</strong>
+              <span>{a.description.split(".")[0]}.</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>

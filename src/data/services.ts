@@ -1,10 +1,11 @@
-export const AREAS: { title: string; text: string }[] = [
-  { title: "Ansiedade", text: "Quando a mente não para, as preocupações se acumulam e o corpo não descansa." },
-  { title: "Depressão", text: "Para quando tudo parece pesado, sem energia nem vontade, e falta sentido no dia a dia." },
-  { title: "PHDA e neurodiversidade", text: "Compreender o seu funcionamento e encontrar estratégias que façam sentido para si." },
-  { title: "Autoestima", text: "Construir uma relação mais gentil consigo e reconhecer o seu próprio valor." },
-  { title: "Relações e vínculos", text: "Desafios nas relações amorosas, familiares e interpessoais." },
-  { title: "Emigração e mudança", text: "Adaptar-se a um novo país, cultura ou fase da vida, sem perder quem é." },
+// slug → /terapia/<slug>/ (see areas.ts)
+export const AREAS: { title: string; text: string; slug: string }[] = [
+  { title: "Ansiedade", slug: "ansiedade", text: "Quando a mente não para, as preocupações se acumulam e o corpo não descansa." },
+  { title: "Depressão", slug: "depressao", text: "Para quando tudo parece pesado, sem energia nem vontade, e falta sentido no dia a dia." },
+  { title: "PHDA e neurodiversidade", slug: "phda-adultos", text: "Compreender o seu funcionamento e encontrar estratégias que façam sentido para si." },
+  { title: "Autoestima", slug: "autoestima", text: "Construir uma relação mais gentil consigo e reconhecer o seu próprio valor." },
+  { title: "Relações e vínculos", slug: "relacoes", text: "Desafios nas relações amorosas, familiares e interpessoais." },
+  { title: "Emigração e mudança", slug: "emigracao", text: "Adaptar-se a um novo país, cultura ou fase da vida, sem perder quem é." },
 ];
 
 export const STEPS: { title: string; text: string }[] = [

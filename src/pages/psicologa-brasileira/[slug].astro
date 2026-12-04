@@ -1,0 +1,124 @@
+---
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import JsonLd from "../../components/JsonLd.astro";
+import { COUNTRY_PAGES, type CountryPage } from "../../data/countries";
+import { AREA_PAGES } from "../../data/areas";
+import { WHATSAPP_URL } from "../../data/contact";
+import { breadcrumbSchema, faqPageSchema, serviceSchema } from "../../data/schema";
+import classes from "../../components/Landing.module.css";
+
+export function getStaticPaths() {
+  return COUNTRY_PAGES.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+
+const { c } = Astro.props as { c: CountryPage };
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const title = `Psicóloga Brasileira ${c.inCountry} | Terapia Online em Português`;
+const description = `Psicoterapia online em português para brasileiros e portugueses a viver ${c.inCountry}. Psicóloga registada na OPP, com TCC, ACT e Terapia do Esquema. Videochamada inicial gratuita.`;
+const others = COUNTRY_PAGES.filter((o) => o.slug !== c.slug);
+const emigracao = AREA_PAGES.find((a) => a.slug === "emigracao");
+---
+
+<Base title={title} description={description} showWhatsAppButton>
+  <Fragment slot="head">
+    <JsonLd data={serviceSchema({ name: `Psicoterapia online em português ${c.inCountry}`, description, url, country: c.countryEn })} />
+    <JsonLd data={faqPageSchema(c.faq)} />
+    <JsonLd
+      data={breadcrumbSchema([
+        { name: "Início", url: new URL("/", Astro.site).href },
+        { name: "Psicóloga brasileira no estrangeiro", url: new URL("/psicologa-brasileira/", Astro.site).href },
+        { name: c.country, url },
+      ])}
+    />
+  </Fragment>
+
+  <div class={classes.Page}>
+    <nav aria-label="Navegação estrutural">
+      <ol class={classes.Crumbs}>
+        <li><a href="/">Início</a></li>
+        <li><a href="/psicologa-brasileira/">No estrangeiro</a></li>
+        <li aria-current="page">{c.country}</li>
+      </ol>
+    </nav>
+
+    <header class={classes.Intro}>
+      <span class={classes.Eyebrow}>Terapia online em português · {c.country}</span>
+      <h1>Psicóloga brasileira {c.inCountry}</h1>
+      <p class={classes.Lead}>{c.intro}</p>
+      <div class={classes.IntroCta}>
+        <a class={classes.CtaButton} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+          Marcar videochamada gratuita
+        </a>
+      </div>
+    </header>
+
+    <section class:list={[classes.Block, "reveal"]}>
+      <h2>Terapia na sua língua, onde quer que esteja</h2>
+      <p>
+        Sou psicóloga brasileira, com formação e registo profissional em Portugal, e conheço por dentro o que é
+        construir vida noutro país. Acompanho brasileiros e portugueses que vivem fora, em português.
+      </p>
+      <p>
+        Viver {c.inCountry} significa, muitas vezes, lidar com o dia a dia em {c.localLanguages}. Para falar do que
+        sente, no entanto, a língua materna faz diferença: as palavras surgem com mais facilidade, as nuances não se
+        perdem e sente-se verdadeiramente compreendido(a).
+      </p>
+      <p>{c.localSystem}</p>
+      <p>
+        Acompanho portugueses e brasileiros em {c.cities}, entre outras cidades, sempre por videochamada e com o
+        mesmo sigilo profissional de uma consulta presencial.
+      </p>
+    </section>
+
+    <section class:list={[classes.Block, "reveal"]}>
+      <h2>Como posso ajudar</h2>
+      <p>Algumas das razões mais comuns pelas quais pessoas que vivem fora procuram terapia:</p>
+    </section>
+    <ul class={classes.Cards}>
+      {
+        AREA_PAGES.map((a) => (
+          <li>
+            <a class={classes.Card} href={`/terapia/${a.slug}/`}>
+              <strong>{a.name}</strong>
+              <span>{a.lead.split(/(?<=[.!?])\s/)[0]}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <section class:list={[classes.Block, "reveal"]}>
+      <h2>Credenciais</h2>
+      <ul class={classes.Checklist}>
+        <li>Psicóloga clínica brasileira, registada na Ordem dos Psicólogos Portugueses (nº 27145)</li>
+        <li>Registo na Entidade Reguladora da Saúde (E173632)</li>
+        <li>Mestrado pela Universidade de Coimbra, especialização em TCC, ACT e Terapia do Esquema</li>
+        <li>Abordagem de Psicologia Intercultural, pensada para quem vive entre culturas</li>
+      </ul>
+      {
+        emigracao && (
+          <p>
+            Saiba mais sobre o <a class={classes.TextLink} href={`/terapia/${emigracao.slug}/`}>apoio psicológico na emigração</a>.
+          </p>
+        )
+      }
+    </section>
+  </div>
+
+  <Faq sectionId="perguntas" heading="Perguntas frequentes" items={c.faq} />
+
+  <div class={classes.Page}>
+    <CtaBand />
+    <p class={classes.Note}>
+      Também acompanho brasileiros e portugueses em:{" "}
+      {others.map((o, i) => (
+        <>
+          <a class={classes.TextLink} href={`/psicologa-brasileira/${o.slug}/`}>{o.country}</a>
+          {i < others.length - 1 ? ", " : "."}
+        </>
+      ))}
+    </p>
+  </div>
+</Base>

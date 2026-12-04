@@ -81,3 +81,15 @@
     margin-top: 0.4em;
   }
 }
+
+.CalloutLink {
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.CalloutLink:hover {
+  color: var(--primary-color);
+}

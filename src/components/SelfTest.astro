@@ -1,0 +1,146 @@
+---
+// Interactive screening questionnaire. Scoring runs entirely in the browser:
+// answers are never sent anywhere, stored, or sent to analytics.
+import { ASRS_THRESHOLDS, type SelfTest } from "../data/selfTests";
+import { WHATSAPP_URL } from "../data/contact";
+import CrisisResources from "./CrisisResources.astro";
+import classes from "./SelfTest.module.css";
+import landing from "./Landing.module.css";
+
+interface Props {
+  test: SelfTest;
+}
+const { test } = Astro.props;
+const config = {
+  scoring: test.scoring,
+  bands: test.bands,
+  crisisItem: test.crisisItem ?? null,
+  thresholds: ASRS_THRESHOLDS,
+  max: test.scoring === "sum" ? test.items.length * Math.max(...test.options.map((o) => o.value)) : test.items.length,
+};
+---
+
+<form class={classes.Form} data-self-test={JSON.stringify(config)} novalidate>
+  <p class={classes.Stem}>{test.stem}</p>
+
+  {
+    test.items.map((item, i) => (
+      <fieldset class={classes.Item}>
+        <legend>
+          <span class={classes.Number}>{i + 1}</span>
+          {item}
+        </legend>
+        <div class={classes.Options}>
+          {test.options.map((o) => (
+            <label class={classes.Option}>
+              <input type="radio" name={`q${i}`} value={o.value} required />
+              <span>{o.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    ))
+  }
+
+  <div data-crisis hidden>
+    <CrisisResources />
+  </div>
+
+  <p class={classes.Error} data-error role="alert" hidden>Por favor responda a todas as perguntas.</p>
+  <button type="submit" class={landing.CtaButton}>Ver resultado</button>
+  <p class={classes.Privacy}>
+    🔒 As suas respostas ficam apenas neste dispositivo. Não são enviadas, guardadas nem registadas.
+  </p>
+</form>
+
+<section class={classes.Result} data-result tabindex="-1" aria-live="polite" hidden>
+  <p class={classes.ResultEyebrow}>O seu resultado</p>
+  <h2 data-result-label></h2>
+  <p class={classes.Score} data-result-score></p>
+  <div class={classes.Meter} aria-hidden="true"><span data-result-meter></span></div>
+  <p data-result-text></p>
+  <p class={classes.Disclaimer}>
+    Este questionário é uma ferramenta de rastreio e <strong>não constitui um diagnóstico</strong>. Só uma avaliação com
+    um(a) profissional de saúde pode confirmar o que está a sentir e indicar o acompanhamento adequado.
+  </p>
+  <div class={classes.ResultActions}>
+    <a class={landing.CtaButton} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+      Falar sobre o resultado numa videochamada gratuita
+    </a>
+    <button type="button" class={classes.Reset} data-reset>Repetir o questionário</button>
+  </div>
+</section>
+
+<script>
+  type Band = { min: number; label: string; text: string };
+  type Config = {
+    scoring: "sum" | "asrs";
+    bands: Band[];
+    crisisItem: number | null;
+    thresholds: number[];
+    max: number;
+  };
+
+  for (const form of document.querySelectorAll<HTMLFormElement>("[data-self-test]")) {
+    const config = JSON.parse(form.dataset.selfTest!) as Config;
+    const result = form.nextElementSibling as HTMLElement;
+    const crisis = form.querySelector<HTMLElement>("[data-crisis]")!;
+    const error = form.querySelector<HTMLElement>("[data-error]")!;
+    const count = form.querySelectorAll("fieldset").length;
+
+    const answers = (): (number | null)[] =>
+      Array.from({ length: count }, (_, i) => {
+        const checked = form.querySelector<HTMLInputElement>(`input[name="q${i}"]:checked`);
+        return checked ? Number(checked.value) : null;
+      });
+
+    // Show crisis resources as soon as the risk item is answered above "Nunca"
+    form.addEventListener("change", () => {
+      if (config.crisisItem === null) return;
+      const value = answers()[config.crisisItem];
+      crisis.hidden = !(value !== null && value > 0);
+      error.hidden = true;
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const values = answers();
+      const missing = values.findIndex((v) => v === null);
+      if (missing !== -1) {
+        error.hidden = false;
+        form.querySelectorAll("fieldset")[missing].scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      const numbers = values as number[];
+      const score =
+        config.scoring === "sum"
+          ? numbers.reduce((a, b) => a + b, 0)
+          : numbers.filter((v, i) => v >= config.thresholds[i]).length;
+      const band = [...config.bands].reverse().find((b) => score >= b.min)!;
+
+      result.querySelector("[data-result-label]")!.textContent = band.label;
+      result.querySelector("[data-result-score]")!.textContent =
+        config.scoring === "sum"
+          ? `Pontuação: ${score} de ${config.max}`
+          : `${score} de ${config.max} respostas na zona de atenção`;
+      result.querySelector<HTMLElement>("[data-result-meter]")!.style.width = `${Math.max(4, (score / config.max) * 100)}%`;
+      result.querySelector("[data-result-text]")!.textContent = band.text;
+
+      form.hidden = true;
+      result.hidden = false;
+      // Keep crisis resources visible above the result when they apply
+      if (!crisis.hidden) result.prepend(crisis);
+      result.focus({ preventScroll: true });
+      result.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    result.querySelector("[data-reset]")!.addEventListener("click", () => {
+      form.reset();
+      if (crisis.parentElement === result) form.querySelector("[data-error]")!.before(crisis);
+      crisis.hidden = true;
+      result.hidden = true;
+      form.hidden = false;
+      form.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+</script>

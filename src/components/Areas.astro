@@ -9,8 +9,9 @@ import classes from "./Services.module.css";
     {
       AREAS.map((area) => (
         <li class={classes.Area}>
-          <h3>{area.title}</h3>
+          <h3><a class={classes.AreaLink} href={`/terapia/${area.slug}/`}>{area.title}</a></h3>
           <p>{area.text}</p>
+          <span class={classes.AreaMore} aria-hidden="true">Saber mais →</span>
         </li>
       ))
     }

@@ -1,19 +1,21 @@
 ---
 import Section from "./Section.astro";
-import { FAQ } from "../data/faq";
+import { FAQ, type FaqEntry } from "../data/faq";
 import classes from "./Faq.module.css";
 
 interface Props {
   sectionId?: string;
   heading?: string;
+  /** Defaults to the site-wide FAQ. Pass the same list to faqPageSchema(). */
+  items?: FaqEntry[];
 }
-const { sectionId = "faq", heading = "Perguntas frequentes" } = Astro.props;
+const { sectionId = "faq", heading = "Perguntas frequentes", items = FAQ } = Astro.props;
 ---
 
 <Section anchor={sectionId} heading={heading}>
   <div class:list={[classes.FaqList, "reveal"]}>
     {
-      FAQ.map(({ q, a }) => (
+      items.map(({ q, a }) => (
         <details class={classes.FaqItem} name="faq">
           <summary class={classes.FaqSummary}>
             {q}

@@ -1,0 +1,23 @@
+---
+// Closing call to action for landing pages: free 15-min intro call via WhatsApp.
+// WhatsApp clicks are already tracked as "generate_lead" by Base.astro.
+import { WHATSAPP_URL } from "../data/contact";
+import classes from "./Landing.module.css";
+
+interface Props {
+  heading?: string;
+  text?: string;
+  label?: string;
+}
+const {
+  heading = "Vamos conversar?",
+  text = "Marque uma videochamada gratuita de 15 minutos, sem compromisso, para nos conhecermos e perceber se este acompanhamento faz sentido para si.",
+  label = "Marcar videochamada gratuita",
+} = Astro.props;
+---
+
+<aside class={classes.CtaBand} aria-label="Marcar consulta">
+  <h2>{heading}</h2>
+  <p>{text}</p>
+  <a class={classes.CtaButton} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">{label}</a>
+</aside>

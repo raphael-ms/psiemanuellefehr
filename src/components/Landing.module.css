@@ -1,0 +1,254 @@
+/* Shared styles for the landing pages: /terapia/*, /psicologa-brasileira/*, /testes/* */
+
+.Page {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--page-padding);
+  padding-top: 2rem;
+}
+
+.Crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--subtext-color);
+  list-style: none;
+}
+
+.Crumbs li:not(:last-child)::after {
+  content: "/";
+  margin-left: 0.4rem;
+  opacity: 0.6;
+}
+
+.Crumbs a:hover {
+  color: var(--primary-color);
+}
+
+/* ── Page header ───────────────────────────────────────────────────────── */
+.Intro {
+  max-width: 46rem;
+  margin-bottom: 4rem;
+}
+
+.Eyebrow {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary-color);
+}
+
+.Intro h1 {
+  margin: 0 0 1.25rem;
+  font-family: var(--heading-font);
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.Lead {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--subtext-color);
+}
+
+.IntroCta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.TextLink {
+  font-weight: 600;
+  color: var(--primary-color);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* ── Content blocks ────────────────────────────────────────────────────── */
+.Block {
+  max-width: 46rem;
+  margin-bottom: 4rem;
+}
+
+.Block h2 {
+  margin: 0 0 1.25rem;
+  font-family: var(--heading-font);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text-color);
+}
+
+.Block p {
+  margin-bottom: 1rem;
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.Checklist {
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.Checklist li {
+  position: relative;
+  padding-left: 1.75rem;
+  line-height: 1.6;
+}
+
+.Checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0.25rem;
+  top: 0.6em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent-color);
+}
+
+/* ── Card grid (hub pages, related links) ──────────────────────────────── */
+.Cards {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+
+.Card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.5rem;
+  background: var(--card-background-color);
+  border: 1px solid var(--secondary-color);
+  border-radius: var(--border-radius);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.Card:hover {
+  border-color: var(--accent-light);
+  transform: translateY(-2px);
+}
+
+.Card strong {
+  margin-bottom: 0.4rem;
+  font-family: var(--heading-font);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--primary-color);
+}
+
+.Card span {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--subtext-color);
+}
+
+.Card .CardMeta {
+  margin-top: auto;
+  padding-top: 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+/* ── Notes ─────────────────────────────────────────────────────────────── */
+.Note {
+  max-width: 46rem;
+  margin-bottom: 3rem;
+  padding: 1.25rem 1.5rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--subtext-color);
+  background: var(--tertiary-color);
+  border-radius: var(--border-radius);
+}
+
+.Crisis {
+  max-width: 46rem;
+  margin-bottom: 2rem;
+  padding: 1.25rem 1.5rem;
+  line-height: 1.65;
+  background: #fbeeea;
+  border: 1px solid #e3b4a6;
+  border-left: 4px solid #b4513a;
+  border-radius: var(--border-radius);
+}
+
+.Crisis strong {
+  color: #8a3320;
+}
+
+.Crisis ul {
+  margin: 0.5rem 0 0 1.25rem;
+}
+
+.Crisis a {
+  color: #8a3320;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ── Call to action ────────────────────────────────────────────────────── */
+.CtaButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.85rem 1.6rem;
+  font-weight: 600;
+  color: var(--background-color) !important;
+  background: var(--primary-color);
+  border: 0;
+  border-radius: var(--border-radius);
+  box-shadow: 0 6px 18px var(--box-shadow-color);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.CtaButton:hover {
+  transform: translateY(-2px);
+  background: var(--text-color);
+}
+
+.CtaBand {
+  max-width: 46rem;
+  margin: 0 0 6rem;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  background: var(--tertiary-color);
+  border-radius: var(--border-radius);
+}
+
+.CtaBand h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--heading-font);
+  font-size: 1.75rem;
+  font-weight: 500;
+}
+
+.CtaBand p {
+  margin: 0 auto 1.5rem;
+  max-width: 34rem;
+  line-height: 1.7;
+  color: var(--subtext-color);
+}
+
+@media (max-width: 768px) {
+  .CtaButton {
+    width: 100%;
+  }
+}

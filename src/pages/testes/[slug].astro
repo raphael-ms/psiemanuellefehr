@@ -1,0 +1,84 @@
+---
+import Base from "../../layouts/Base.astro";
+import SelfTestForm from "../../components/SelfTest.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import JsonLd from "../../components/JsonLd.astro";
+import { SELF_TESTS, type SelfTest } from "../../data/selfTests";
+import { areaPageBySlug } from "../../data/areas";
+import { breadcrumbSchema, medicalWebPageSchema } from "../../data/schema";
+import classes from "../../components/Landing.module.css";
+
+export function getStaticPaths() {
+  return SELF_TESTS.map((test) => ({ params: { slug: test.slug }, props: { test } }));
+}
+
+const { test } = Astro.props as { test: SelfTest };
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const area = areaPageBySlug(test.areaSlug);
+const others = SELF_TESTS.filter((t) => t.slug !== test.slug);
+---
+
+<Base title={test.seoTitle} description={test.description} useTitleTemplate>
+  <Fragment slot="head">
+    <JsonLd data={medicalWebPageSchema({ name: test.title, description: test.description, url, about: test.condition })} />
+    <JsonLd
+      data={breadcrumbSchema([
+        { name: "Início", url: new URL("/", Astro.site).href },
+        { name: "Rastreio de Sintomas", url: new URL("/testes/", Astro.site).href },
+        { name: test.title, url },
+      ])}
+    />
+  </Fragment>
+
+  <div class={classes.Page}>
+    <nav aria-label="Navegação estrutural">
+      <ol class={classes.Crumbs}>
+        <li><a href="/">Início</a></li>
+        <li><a href="/testes/">Rastreio de Sintomas</a></li>
+        <li aria-current="page">{test.shortName}</li>
+      </ol>
+    </nav>
+
+    <header class={classes.Intro}>
+      <span class={classes.Eyebrow}>Questionário gratuito e anónimo</span>
+      <h1>{test.title}</h1>
+      <p class={classes.Lead}>{test.intro}</p>
+    </header>
+
+    <SelfTestForm test={test} />
+
+    {
+      area && (
+        <section class={classes.Block}>
+          <h2>E agora?</h2>
+          <p>
+            Seja qual for o resultado, se sente que algo não está bem, vale a pena falar com alguém. Saiba como funciona
+            a <a class={classes.TextLink} href={`/terapia/${area.slug}/`}>terapia online para {area.name.toLowerCase()}</a>.
+          </p>
+        </section>
+      )
+    }
+
+    <CtaBand />
+
+    <section class={classes.Block}>
+      <h2>Outros questionários</h2>
+    </section>
+    <ul class={classes.Cards}>
+      {
+        others.map((t) => (
+          <li>
+            <a class={classes.Card} href={`/testes/${t.slug}/`}>
+              <strong>{t.title}</strong>
+              <span>{t.items.length} perguntas</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class={classes.Note}>
+      <strong>Fonte:</strong> {test.source}
+    </p>
+  </div>
+</Base>

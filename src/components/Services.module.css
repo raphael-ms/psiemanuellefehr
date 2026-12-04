@@ -14,6 +14,36 @@
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
+.Area {
+  position: relative;
+}
+
+/* Whole card is clickable through the heading link */
+.AreaLink {
+  display: inline;
+  color: inherit;
+}
+
+.AreaLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.AreaLink:focus-visible::after {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.AreaMore {
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
 .Area:hover {
   border-color: var(--accent-light);
   transform: translateY(-2px);

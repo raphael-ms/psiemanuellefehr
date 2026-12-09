@@ -25,7 +25,7 @@ Recolho apenas os dados estritamente necessários à prestação do serviço:
 |---|---|---|
 | Nome e endereço de e-mail (contacto por e-mail) | Responder a pedidos de informação e agendar consultas | Consentimento (Art. 6.º, n.º 1, al. a)) |
 | Número de telefone / mensagens via WhatsApp | Comunicação para agendamento | Consentimento (Art. 6.º, n.º 1, al. a)) |
-| Nome, e-mail, telefone e dados indicados no agendamento online (Paciengo) | Marcação e gestão de consultas e envio de confirmações e lembretes | Diligências pré-contratuais e execução do contrato (Art. 6.º, n.º 1, al. b)) |
+| Dados do agendamento online (Paciengo): nome, e-mail e/ou telefone, data e hora pretendidas e, se os indicar, data de nascimento e uma mensagem | Marcação e gestão de consultas e envio de confirmações e lembretes | Diligências pré-contratuais e execução do contrato (Art. 6.º, n.º 1, al. b)) |
 | Dados de saúde partilhados no contexto terapêutico | Prestação de cuidados psicológicos | Consentimento explícito (Art. 9.º, n.º 2, al. a)) |
 | Dados de navegação (endereço IP abreviado, páginas visitadas, cliques nos botões de contacto e marcação) | Análise de desempenho do website via Google Analytics | Consentimento (Art. 6.º, n.º 1, al. a)) |
 
@@ -50,7 +50,7 @@ O website não utiliza outros cookies de terceiros: os tipos de letra estão alo
 Não partilho dados pessoais com terceiros, exceto:
 
 - **Google Ireland Ltd. / Google LLC** (Google Analytics) — para análise estatística do website, apenas com o seu consentimento, sujeito à [Política de Privacidade da Google](https://policies.google.com/privacy);
-- **Paciengo** (plataforma de agendamento online) — para marcação e gestão de consultas quando agenda através de https://paciengo.com/book/emanuellefehr. A Paciengo trata estes dados apenas por minha conta e para essa finalidade;
+- **Paciengo** (plataforma de agendamento online, operada por Raphael Marques) — para marcação e gestão de consultas quando agenda através de https://paciengo.com/book/emanuellefehr. A Paciengo atua como subcontratante: trata estes dados apenas por minha conta e segundo as minhas instruções, ao abrigo de um [Acordo de Tratamento de Dados](https://paciengo.com/legal/dpa) (Art. 28.º do RGPD), e recorre a subcontratantes próprios para alojamento, envio de e-mails e proteção contra spam, identificados na [Política de Privacidade da Paciengo](https://paciengo.com/legal/privacy). Na mensagem do formulário de marcação, peço-lhe que não inclua informação de saúde: poderemos falar sobre isso na consulta;
 - **Meta Platforms Ireland Ltd.** (WhatsApp Business) — para comunicação via WhatsApp, sujeito à [Política de Privacidade do WhatsApp](https://www.whatsapp.com/legal/privacy-policy);
 - Quando exigido por **obrigação legal** ou por ordem de autoridade competente.
 
@@ -62,6 +62,8 @@ Não vendo, não alugo nem cedo dados pessoais a terceiros para fins comerciais.
 
 O Google Analytics e o WhatsApp podem envolver a transferência de dados para países fora do Espaço Económico Europeu (EEE). Ambas as empresas adotam mecanismos de transferência conformes com o RGPD (Cláusulas Contratuais Padrão e/ou adequação reconhecida pela Comissão Europeia).
 
+Os dados do agendamento online são armazenados pela Paciengo na União Europeia. Alguns dos seus subcontratantes (alojamento do site, envio de e-mails e proteção contra spam) são empresas com sede nos Estados Unidos; essas transferências estão abrangidas pelo Quadro de Privacidade de Dados UE-EUA e/ou por Cláusulas Contratuais-Tipo, conforme descrito na [Política de Privacidade da Paciengo](https://paciengo.com/legal/privacy).
+
 ---
 
 ## 6. Prazo de Conservação
@@ -69,6 +71,7 @@ O Google Analytics e o WhatsApp podem envolver a transferência de dados para pa
 | Categoria de dados | Prazo de conservação |
 |---|---|
 | Dados de contacto e comunicações de agendamento | Até 2 anos após o último contacto, ou até retirada de consentimento |
+| Pedidos de marcação online que não chegam a ser confirmados | Eliminados automaticamente pela Paciengo 90 dias após o pedido, depois de passada a data pretendida |
 | Registos e notas clínicas (sessões terapêuticas) | 5 anos após o fim do processo terapêutico, nos termos do Art. 109.º do Código Deontológico da OPP |
 | Dados de análise de website (Google Analytics) | 14 meses |
 

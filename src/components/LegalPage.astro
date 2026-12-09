@@ -1,0 +1,19 @@
+---
+// Renders a markdown legal text (content/sections/legal/*.md) as a simple, readable page.
+import Base from "../layouts/Base.astro";
+import classes from "./LegalPage.module.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<Base title={title} description={description} useTitleTemplate>
+  <article class={classes.Page}>
+    <div class={classes.Prose}>
+      <slot />
+    </div>
+  </article>
+</Base>

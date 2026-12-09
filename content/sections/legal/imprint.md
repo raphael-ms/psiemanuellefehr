@@ -45,9 +45,9 @@ Este website pode conter ligações para websites de terceiros. Emanuelle Fehr n
 
 ---
 
-## Resolução de Litígios
+## Reclamações e Resolução de Litígios
 
-Em caso de litígio de consumo, pode recorrer à plataforma europeia de resolução de litígios em linha: [https://ec.europa.eu/consumers/odr](https://ec.europa.eu/consumers/odr)
+Pode apresentar uma reclamação através do [Livro de Reclamações Eletrónico](https://www.livroreclamacoes.pt). Em caso de litígio de consumo, pode ainda recorrer a uma entidade de resolução alternativa de litígios de consumo; a lista das entidades autorizadas está disponível no [Portal do Consumidor](https://www.consumidor.gov.pt).
 
 ---
 

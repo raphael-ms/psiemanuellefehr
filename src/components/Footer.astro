@@ -31,6 +31,11 @@ import classes from "./Footer.module.css";
 
     <div class={classes.Links}>
       {NAVIGATION.footer.map((label) => <div><span>{label}</span></div>)}
+      <nav class={classes.Legal} aria-label="Informação legal">
+        <a href="/privacidade/">Política de Privacidade</a>
+        <a href="/aviso-legal/">Aviso Legal</a>
+        <button type="button" data-open-cookie-banner>Preferências de cookies</button>
+      </nav>
       <span class={classes.Copyright}>© {new Date().getFullYear()} Emanuelle Fehr</span>
     </div>
   </div>

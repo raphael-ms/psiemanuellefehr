@@ -10,6 +10,7 @@ import "../styles/theme.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import FloatingWhatsAppButton from "../components/FloatingWhatsAppButton.astro";
+import CookieBanner from "../components/CookieBanner.astro";
 import { SITE } from "../data/site";
 
 interface Props {
@@ -69,20 +70,18 @@ const isProduction = import.meta.env.PROD;
     {
       isProduction && (
         <>
-          {/* Google Consent Mode v2 + gtag.js — unchanged from the Gatsby site (gatsby-ssr.js) */}
+          {/* Google Consent Mode v2 + gtag.js: analytics cookies only after consent in <CookieBanner /> */}
           <link rel="preconnect" href="https://www.googletagmanager.com" />
           <script is:inline>
 window.dataLayer = window.dataLayer || [];
 function gtag(){ dataLayer.push(arguments); }
-window.gatsbyPluginGDPRCookiesOptions = window.gatsbyPluginGDPRCookiesOptions || { environments: [] };
-// TEMP: analytics_storage forced granted for traffic investigation week.
-// Revert to: analytics_storage: hasConsent ? 'granted' : 'denied'
-// var hasConsent = /(?:^|; )gatsby-gdpr-google-analytics=true/.test(document.cookie);
+var hasConsent = false;
+try { hasConsent = localStorage.getItem('analytics-consent') === 'granted'; } catch (e) {}
 gtag('consent', 'default', {
   ad_storage: 'denied',
   ad_user_data: 'denied',
   ad_personalization: 'denied',
-  analytics_storage: 'granted',
+  analytics_storage: hasConsent ? 'granted' : 'denied',
   wait_for_update: 500
 });
 gtag('set', 'url_passthrough', true);
@@ -108,6 +107,7 @@ gtag('config', GA_MEASUREMENT_ID, { anonymize_ip: true, send_page_view: false })
       <Footer />
     </div>
     {showWhatsAppButton && <FloatingWhatsAppButton />}
+    <CookieBanner />
 
     {
       isProduction && (

@@ -1,0 +1,55 @@
+---
+// Analytics consent. Google Analytics loads for everyone in Consent Mode with
+// analytics_storage "denied" (no cookies) until the visitor accepts here.
+// The choice is kept in localStorage ("analytics-consent"); the footer's
+// "Preferências de cookies" button opens the banner again.
+import classes from "./CookieBanner.module.css";
+---
+
+<div class={classes.Banner} role="dialog" aria-live="polite" aria-label="Preferências de cookies" data-cookie-banner hidden>
+  <p>
+    Uso cookies de análise (Google Analytics) só para perceber como melhorar este website. Não são usados para
+    publicidade. Pode aceitar ou recusar, sem qualquer impacto no acesso ao site.{" "}
+    <a href="/privacidade/">Saber mais</a>
+  </p>
+  <div class={classes.Buttons}>
+    <button type="button" class={classes.Decline} data-consent="denied">Recusar</button>
+    <button type="button" class={classes.Accept} data-consent="granted">Aceitar</button>
+  </div>
+</div>
+
+<script>
+  const KEY = "analytics-consent";
+  const banner = document.querySelector<HTMLElement>("[data-cookie-banner]");
+
+  function stored(): string | null {
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return null;
+    }
+  }
+
+  if (banner) {
+    if (!stored()) banner.hidden = false;
+
+    banner.querySelectorAll<HTMLButtonElement>("[data-consent]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const choice = button.dataset.consent!;
+        try {
+          localStorage.setItem(KEY, choice);
+        } catch {}
+        const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+        gtag?.("consent", "update", { analytics_storage: choice });
+        banner.hidden = true;
+      });
+    });
+
+    document.querySelectorAll("[data-open-cookie-banner]").forEach((el) =>
+      el.addEventListener("click", () => {
+        banner.hidden = false;
+        banner.querySelector<HTMLButtonElement>("[data-consent='granted']")?.focus();
+      }),
+    );
+  }
+</script>

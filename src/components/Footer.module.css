@@ -87,6 +87,32 @@
     color: #fff;
 }
 
+.Legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.25rem 1.25rem;
+    margin-top: 0.75rem;
+}
+
+.Legal a,
+.Legal button {
+    font-family: var(--base-font);
+    font-size: 0.8rem;
+    letter-spacing: 0.03em;
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+.Legal button:hover {
+    color: #fff;
+}
+
 @media (max-width: 640px) {
     .ContentWrapper {
         grid-template-columns: 1fr;
@@ -99,6 +125,10 @@
         width: 100%;
     }
     
+    .Legal {
+        justify-content: center;
+    }
+
     .Links {
         text-align: center;
         align-items: center;

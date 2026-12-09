@@ -141,3 +141,28 @@
     width: 100%;
   }
 }
+
+/* Booking button + secondary WhatsApp link */
+.Actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: center;
+  margin-top: 2.5rem;
+}
+
+.Actions .Cta {
+  margin-top: 0;
+}
+
+.TextLink {
+  font-weight: 600;
+  color: var(--primary-color);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.25em;
+}
+
+.TextLink:hover {
+  text-decoration-color: currentColor;
+}

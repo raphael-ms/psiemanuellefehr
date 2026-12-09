@@ -5,7 +5,7 @@ import CtaBand from "../../components/CtaBand.astro";
 import JsonLd from "../../components/JsonLd.astro";
 import { AREA_PAGES, type AreaPage } from "../../data/areas";
 import { SELF_TESTS } from "../../data/selfTests";
-import { WHATSAPP_URL } from "../../data/contact";
+import { BOOKING_URL, WHATSAPP_URL } from "../../data/contact";
 import { breadcrumbSchema, faqPageSchema, medicalWebPageSchema } from "../../data/schema";
 import classes from "../../components/Landing.module.css";
 
@@ -46,9 +46,10 @@ const others = AREA_PAGES.filter((a) => a.slug !== area.slug);
       <h1>{area.title}</h1>
       <p class={classes.Lead}>{area.lead}</p>
       <div class={classes.IntroCta}>
-        <a class={classes.CtaButton} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-          Marcar videochamada gratuita
+        <a class={classes.CtaButton} href={BOOKING_URL} target="_blank" rel="noopener">
+          Agendar videochamada gratuita
         </a>
+        <a class={classes.TextLink} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Prefere falar primeiro? WhatsApp</a>
         {test && <a class={classes.TextLink} href={`/testes/${test.slug}/`}>Fazer o questionário {test.shortName}</a>}
       </div>
     </header>

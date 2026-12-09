@@ -81,3 +81,20 @@
         transition: none;
     }
 }
+
+/* Secondary WhatsApp link under the booking button */
+.TextLink {
+    display: block;
+    width: fit-content;
+    margin: 1rem auto 0;
+    font-weight: 600;
+    color: var(--primary-color);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+@media (min-width: 768px) {
+    .TextLink {
+        margin-left: 0;
+    }
+}

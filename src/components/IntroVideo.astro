@@ -1,6 +1,6 @@
 ---
 // Currently not used on any page (disabled on the home page).
-import { SITE_URL, WHATSAPP_URL } from "../data/contact";
+import { BOOKING_URL, SITE_URL, WHATSAPP_URL } from "../data/contact";
 import JsonLd from "./JsonLd.astro";
 import Section from "./Section.astro";
 import classes from "./IntroVideo.module.css";
@@ -53,11 +53,14 @@ const videoSchema = {
             </p>
             <a
               class={classes.Cta}
-              href={WHATSAPP_URL}
+              href={BOOKING_URL}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener"
             >
-              Marcar sessão gratuita de 15 min
+              Agendar sessão gratuita de 15 min
+            </a>
+            <a class={classes.TextLink} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              Prefere falar primeiro? WhatsApp
             </a>
           </div>
         </div>

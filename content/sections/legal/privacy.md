@@ -7,7 +7,7 @@ sectionId: privacy
 **Responsável pelo tratamento de dados:** Emanuelle Fehr  
 **Website:** https://www.psimanufehr.com/  
 **E-mail de contacto:** emanuelle.fehr@gmail.com  
-**Data de vigência:** 20 de setembro de 2026
+**Data de vigência:** 9 de dezembro de 2026
 
 ---
 
@@ -25,6 +25,7 @@ Recolho apenas os dados estritamente necessários à prestação do serviço:
 |---|---|---|
 | Nome e endereço de e-mail (contacto via formulário ou e-mail) | Responder a pedidos de informação e agendar consultas | Consentimento (Art. 6.º, n.º 1, al. a)) |
 | Número de telefone / mensagens via WhatsApp | Comunicação para agendamento | Consentimento (Art. 6.º, n.º 1, al. a)) |
+| Nome, e-mail, telefone e dados indicados no agendamento online (Paciengo) | Marcação e gestão de consultas e envio de confirmações e lembretes | Diligências pré-contratuais e execução do contrato (Art. 6.º, n.º 1, al. b)) |
 | Dados de saúde partilhados no contexto terapêutico | Prestação de cuidados psicológicos | Consentimento explícito (Art. 9.º, n.º 2, al. a)) |
 | Dados de navegação (endereço IP, páginas visitadas) | Análise de desempenho do website via Google Analytics | Consentimento (Art. 6.º, n.º 1, al. a)) |
 
@@ -45,6 +46,7 @@ Pode gerir ou revogar o seu consentimento a qualquer momento nas definições de
 Não partilho dados pessoais com terceiros, exceto:
 
 - **Google LLC** (Google Analytics / Google Tag Manager) — para análise estatística anónima do website, sujeito à [Política de Privacidade da Google](https://policies.google.com/privacy);
+- **Paciengo** (plataforma de agendamento online) — para marcação e gestão de consultas quando agenda através de https://paciengo.com/book/emanuellefehr. A Paciengo trata estes dados apenas por minha conta e para essa finalidade;
 - **Meta Platforms Ireland Ltd.** (WhatsApp Business) — para comunicação via WhatsApp, sujeito à [Política de Privacidade do WhatsApp](https://www.whatsapp.com/legal/privacy-policy);
 - Quando exigido por **obrigação legal** ou por ordem de autoridade competente.
 

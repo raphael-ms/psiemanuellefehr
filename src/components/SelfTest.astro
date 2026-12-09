@@ -2,7 +2,7 @@
 // Interactive screening questionnaire. Scoring runs entirely in the browser:
 // answers are never sent anywhere, stored, or sent to analytics.
 import { ASRS_THRESHOLDS, type SelfTest } from "../data/selfTests";
-import { WHATSAPP_URL } from "../data/contact";
+import { BOOKING_URL } from "../data/contact";
 import CrisisResources from "./CrisisResources.astro";
 import classes from "./SelfTest.module.css";
 import landing from "./Landing.module.css";
@@ -64,7 +64,7 @@ const config = {
     um(a) profissional de saúde pode confirmar o que está a sentir e indicar o acompanhamento adequado.
   </p>
   <div class={classes.ResultActions}>
-    <a class={landing.CtaButton} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+    <a class={landing.CtaButton} href={BOOKING_URL} target="_blank" rel="noopener">
       Falar sobre o resultado numa videochamada gratuita
     </a>
     <button type="button" class={classes.Reset} data-reset>Repetir o questionário</button>

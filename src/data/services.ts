@@ -9,7 +9,7 @@ export const AREAS: { title: string; text: string; slug: string }[] = [
 ];
 
 export const STEPS: { title: string; text: string }[] = [
-  { title: "Fale comigo", text: "Envie uma mensagem pelo WhatsApp ou por e-mail. Combinamos um horário que funcione para si." },
+  { title: "Escolha um horário", text: "Agende online, diretamente na minha agenda, ou envie uma mensagem pelo WhatsApp se preferir falar primeiro." },
   { title: "Videochamada gratuita de 15 min", text: "Uma conversa breve e sem compromisso para se familiarizar comigo e com o formato online." },
   { title: "Sessões de 50 min", text: "Por videochamada, num espaço seguro e confidencial, com um plano construído consigo e ao seu ritmo." },
 ];

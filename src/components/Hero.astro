@@ -2,7 +2,7 @@
 import { Picture } from "astro:assets";
 import heroImage from "../../content/images/heroimage.jpeg";
 import hero from "../../content/sections/hero/hero.json";
-import { ERS_NUMBER, OPP_NUMBER, OPP_VERIFY_URL, WHATSAPP_URL } from "../data/contact";
+import { ERS_NUMBER, OPP_NUMBER, OPP_VERIFY_URL, BOOKING_URL, WHATSAPP_URL } from "../data/contact";
 import Section from "./Section.astro";
 import classes from "./Hero.module.css";
 
@@ -39,11 +39,13 @@ const [titleLead, titleAccent] = splitTitle(hero.title);
     <p class:list={[classes.Subtitle, "enter", "enter-3"]}>{hero.subtitle}</p>
 
     <div class:list={[classes.Actions, "enter", "enter-4"]}>
-      <a class={classes.ScheduleButton} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-        Marcar sessão gratuita de 15 min
+      <a class={classes.ScheduleButton} href={BOOKING_URL} target="_blank" rel="noopener">
+        Agendar sessão gratuita de 15 min
         <span class={classes.ButtonArrow} aria-hidden="true">→</span>
       </a>
-      <a class={classes.SecondaryLink} href="#como-funciona">Como funciona</a>
+      <a class={classes.SecondaryLink} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+        Prefere falar primeiro? WhatsApp
+      </a>
     </div>
 
     <dl class:list={[classes.Facts, "enter", "enter-4"]}>

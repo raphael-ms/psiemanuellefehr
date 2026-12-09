@@ -1,4 +1,4 @@
-import { EMAIL, LINKEDIN_URL, WHATSAPP_URL } from "./contact";
+import { BOOKING_URL, EMAIL, LINKEDIN_URL } from "./contact";
 
 export const SITE = {
   language: "pt-PT",
@@ -23,7 +23,7 @@ export const NAVIGATION = {
     { label: "Rastreio de Sintomas", url: "/testes/" },
     { label: "Blog", url: "/blog/" },
   ],
-  cta: { label: "Marcar consulta", url: WHATSAPP_URL },
+  cta: { label: "Agendar consulta", url: BOOKING_URL },
   footer: [
     "Ordem dos Psicólogos Portugueses nº 27145",
     "Entidade Reguladora da Saúde E173632",

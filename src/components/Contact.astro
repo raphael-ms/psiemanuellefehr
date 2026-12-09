@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import avatar from "../../content/images/profile.png";
 import contact from "../../content/sections/contact/contact.json";
-import { PHONE_DISPLAY, WHATSAPP_URL } from "../data/contact";
+import { BOOKING_URL, PHONE_DISPLAY, WHATSAPP_URL } from "../data/contact";
 import Section from "./Section.astro";
 import classes from "./Contact.module.css";
 
@@ -38,7 +38,7 @@ const { sectionId, heading } = Astro.props;
           </div>
         </div>
 
-        <a class={classes.Cta} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Marcar pelo WhatsApp</a>
+        <a class={classes.Cta} href={BOOKING_URL} target="_blank" rel="noopener">Agendar online</a>
       </div>
     </div>
   </div>

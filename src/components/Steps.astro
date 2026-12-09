@@ -1,7 +1,7 @@
 ---
 import Section from "./Section.astro";
 import { STEPS } from "../data/services";
-import { WHATSAPP_URL } from "../data/contact";
+import { BOOKING_URL, WHATSAPP_URL } from "../data/contact";
 import classes from "./Services.module.css";
 ---
 
@@ -17,5 +17,8 @@ import classes from "./Services.module.css";
       ))
     }
   </ol>
-  <a class={classes.Cta} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Marcar sessão gratuita de 15 min</a>
+  <div class={classes.Actions}>
+    <a class={classes.Cta} href={BOOKING_URL} target="_blank" rel="noopener">Agendar sessão gratuita de 15 min</a>
+    <a class={classes.TextLink} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Prefere falar primeiro? WhatsApp</a>
+  </div>
 </Section>

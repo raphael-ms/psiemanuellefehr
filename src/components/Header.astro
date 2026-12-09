@@ -19,7 +19,7 @@ const MENU_ID = "mobile-menu";
       {items.map((item) => <a href={item.url} class={classes.NavLink}>{item.label}</a>)}
     </nav>
 
-    <a href={cta.url} class={classes.CtaButton} target="_blank" rel="noopener noreferrer">{cta.label}</a>
+    <a href={cta.url} class={classes.CtaButton} target="_blank" rel="noopener">{cta.label}</a>
 
     <button
       type="button"
@@ -39,7 +39,7 @@ const MENU_ID = "mobile-menu";
   <div id={MENU_ID} class={classes.SideBarWrapper} data-menu data-open-class={classes.Open} inert>
     <nav class={classes.SideNavigationBar} aria-label="Menu">
       {items.map((item) => <a href={item.url} class={classes.NavLink} data-close-menu>{item.label}</a>)}
-      <a href={cta.url} class={classes.CtaButton} target="_blank" rel="noopener noreferrer" data-close-menu>{cta.label}</a>
+      <a href={cta.url} class={classes.CtaButton} target="_blank" rel="noopener" data-close-menu>{cta.label}</a>
     </nav>
   </div>
   <div class={classes.SideBarBackdrop} data-backdrop data-close-menu aria-hidden="true" hidden></div>

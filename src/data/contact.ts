@@ -2,6 +2,8 @@
 export const SITE_URL = "https://www.psimanufehr.com";
 export const WHATSAPP_URL =
   "https://api.whatsapp.com/message/X7NOGR2DKCOYP1?autoload=1&app_absent=0";
+// Online agenda (Paciengo): the free 15-min "Sessão experimental" and 50-min sessions
+export const BOOKING_URL = "https://paciengo.com/book/emanuellefehr";
 export const PHONE_DISPLAY = "+351 910 809 408";
 export const PHONE_E164 = "+351910809408";
 export const EMAIL = "emanuelle.fehr@gmail.com";

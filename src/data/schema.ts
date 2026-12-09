@@ -1,5 +1,5 @@
 // JSON-LD structured data, rendered by <JsonLd />.
-import { EMAIL, PHONE_E164, SITE_URL } from "./contact";
+import { BOOKING_URL, EMAIL, PHONE_E164, SITE_URL } from "./contact";
 import { FAQ, type FaqEntry } from "./faq";
 
 export function webSiteSchema() {
@@ -58,6 +58,18 @@ export function localBusinessSchema(props: { description?: string } = {}) {
       contactType: "customer service",
       availableLanguage: "Portuguese",
       url: "https://api.whatsapp.com/message/X7NOGR2DKCOYP1",
+    },
+    // Online booking (Paciengo agenda); WhatsApp stays the contact point above
+    potentialAction: {
+      "@type": "ReserveAction",
+      name: "Agendar sessão de psicoterapia online",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: BOOKING_URL,
+        inLanguage: "pt-PT",
+        actionPlatform: ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"],
+      },
+      result: { "@type": "Reservation", name: "Sessão experimental gratuita (15 min) ou sessão de psicoterapia (50 min)" },
     },
     sameAs: ["https://www.instagram.com/manufehr/", "https://www.linkedin.com/in/emanuelle-fehr-ba3146226/"],
     hasCredential: {

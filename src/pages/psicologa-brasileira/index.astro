@@ -4,7 +4,7 @@ import Faq from "../../components/Faq.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import JsonLd from "../../components/JsonLd.astro";
 import { COUNTRY_PAGES } from "../../data/countries";
-import { WHATSAPP_URL } from "../../data/contact";
+import { BOOKING_URL, WHATSAPP_URL } from "../../data/contact";
 import { breadcrumbSchema, faqPageSchema } from "../../data/schema";
 import type { FaqEntry } from "../../data/faq";
 import classes from "../../components/Landing.module.css";
@@ -50,9 +50,10 @@ const faq: FaqEntry[] = [
         psicóloga brasileira registada na Ordem dos Psicólogos Portugueses.
       </p>
       <div class={classes.IntroCta}>
-        <a class={classes.CtaButton} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-          Marcar videochamada gratuita
+        <a class={classes.CtaButton} href={BOOKING_URL} target="_blank" rel="noopener">
+          Agendar videochamada gratuita
         </a>
+        <a class={classes.TextLink} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Prefere falar primeiro? WhatsApp</a>
       </div>
     </header>
 

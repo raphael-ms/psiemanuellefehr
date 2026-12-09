@@ -252,3 +252,12 @@
     width: 100%;
   }
 }
+
+/* CtaBand: booking button + secondary WhatsApp link, centred */
+.CtaActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: center;
+  justify-content: center;
+}

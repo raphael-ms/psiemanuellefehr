@@ -122,14 +122,14 @@ if (typeof window.gtag === "function") {
   });
 }
 
-// Lead tracking for Google Ads / GA4: every click on a WhatsApp, e-mail or phone
+// Lead tracking for Google Ads / GA4: every click on a booking (Paciengo), WhatsApp, e-mail or phone
 // link sends GA4's recommended "generate_lead" event. Mark it as a key event in
 // GA4 and import it into Google Ads as a conversion.
 document.addEventListener("click", function (event) {
   var link = event.target instanceof Element ? event.target.closest("a[href]") : null;
   if (!link || typeof window.gtag !== "function") return;
   var href = link.getAttribute("href") || "";
-  var method = /whatsapp\.com|wa\.me/.test(href) ? "whatsapp" : href.indexOf("mailto:") === 0 ? "email" : href.indexOf("tel:") === 0 ? "phone" : null;
+  var method = /paciengo\.com/.test(href) ? "booking" : /whatsapp\.com|wa\.me/.test(href) ? "whatsapp" : href.indexOf("mailto:") === 0 ? "email" : href.indexOf("tel:") === 0 ? "phone" : null;
   if (!method) return;
   window.gtag("event", "generate_lead", {
     method: method,

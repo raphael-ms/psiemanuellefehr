@@ -4,7 +4,7 @@ import { Image } from "astro:assets";
 import bannerPhoto from "../../content/images/terapia-online.avif";
 import homePhoto from "../../content/images/trabalho-casa.avif";
 import laptopPhoto from "../../content/images/homem-laptop.avif";
-import { WHATSAPP_URL } from "../data/contact";
+import { BOOKING_URL, WHATSAPP_URL } from "../data/contact";
 import Section from "./Section.astro";
 import Faq from "./Faq.astro";
 import classes from "./OnlineTherapy.module.css";
@@ -104,11 +104,11 @@ import classes from "./OnlineTherapy.module.css";
     <div class="reveal">
       <a
         class={classes.ScheduleButton}
-        href={WHATSAPP_URL}
+        href={BOOKING_URL}
         target="_blank"
-        rel="noopener noreferrer"
+        rel="noopener"
       >
-        Marcar sessão gratuita de 15 min
+        Agendar sessão gratuita de 15 min
       </a>
     </div>
   </div>
@@ -169,11 +169,11 @@ import classes from "./OnlineTherapy.module.css";
 
       <a
         class={classes.ScheduleButton}
-        href={WHATSAPP_URL}
+        href={BOOKING_URL}
         target="_blank"
-        rel="noopener noreferrer"
+        rel="noopener"
       >
-        Marcar sessão
+        Agendar sessão
       </a>
     </ul>
   </div>
